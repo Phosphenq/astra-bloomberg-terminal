@@ -1,0 +1,325 @@
+[
+  {
+    "bank": "Goldman Sachs Research",
+    "report_title": "US Stocks Are Predicted to Extend Their Historic Rally as Gains Moderate",
+    "published_date": "2026-11",
+    "source_url": "https://www.goldmansachs.com/insights/articles/us-stocks-predicted-to-extend-historic-rally-as-gains-moderate/",
+    "published_targets": {
+      "sp500_2027": 8700
+    },
+    "stances": {
+      "equities_us": "Overweight",
+      "equities_ex_us": "Overweight",
+      "duration_ust": "Neutral",
+      "credit": "Neutral",
+      "gold_commodities": "Overweight",
+      "ai_infrastructure": "Overweight"
+    },
+    "flagship_trade": "US earnings broadening beyond mega-caps (S&P 500 8,700)",
+    "key_risk": "Hyperscaler capex normalization slowing S&P 500 EPS growth from 2026 highs"
+  },
+  {
+    "bank": "Goldman Sachs Asset Management",
+    "report_title": "Investment Outlook 2027: Up and Over",
+    "published_date": "2026-11",
+    "source_url": "https://am.gs.com/en-nl/advisors/insights/article/investment-outlook",
+    "published_targets": {},
+    "stances": {
+      "equities_us": "Overweight",
+      "equities_ex_us": "Overweight",
+      "duration_ust": "Neutral",
+      "credit": "Overweight",
+      "gold_commodities": "Neutral",
+      "ai_infrastructure": "Overweight"
+    },
+    "flagship_trade": "Own AI physical bottlenecks (power grids, optical networking, cooling) + private credit secondaries",
+    "key_risk": "Debt-funded AI data-center expansion widening private credit dispersion"
+  },
+  {
+    "bank": "Morgan Stanley Research",
+    "report_title": "2027 Investment Outlook: Embrace Risk, but Favor Quality",
+    "published_date": "2026-11",
+    "source_url": "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027",
+    "published_targets": {
+      "sp500_2027": 8700
+    },
+    "stances": {
+      "equities_us": "Overweight",
+      "equities_ex_us": "Neutral",
+      "duration_ust": "Neutral",
+      "credit": "Overweight",
+      "gold_commodities": "Overweight",
+      "ai_infrastructure": "Overweight"
+    },
+    "flagship_trade": "Quality US equities (S&P 500 8,700)",
+    "key_risk": "Higher-for-longer borrowing costs pressuring lower-quality balance sheets"
+  },
+  {
+    "bank": "J.P. Morgan Global Research",
+    "report_title": "2027 Market Outlook: Resilient Markets, Evolving Risks",
+    "published_date": "2026-12",
+    "source_url": "https://www.jpmorgan.com/insights/global-research/outlook/market-outlook",
+    "published_targets": {
+      "sp500_2027": 8200
+    },
+    "stances": {
+      "equities_us": "Overweight",
+      "equities_ex_us": "Overweight",
+      "duration_ust": "Neutral",
+      "credit": "Overweight",
+      "gold_commodities": "Overweight",
+      "ai_infrastructure": "Overweight"
+    },
+    "flagship_trade": "S&P 500 8,200 on maturing AI supercycle + high-quality IG corporate credit over sovereign duration",
+    "key_risk": "Sticky inflation and tighter policy creating bumpier equity dispersion"
+  },
+  {
+    "bank": "J.P. Morgan Asset Management",
+    "report_title": "2027 Year-Ahead Investment Outlook",
+    "published_date": "2026-11",
+    "source_url": "https://cdn.jpmorganfunds.com/content/dam/jpm-am-aem/global/en/insights/market-insights/investment-outlook-2027.pdf",
+    "published_targets": {},
+    "stances": {
+      "equities_us": "Overweight",
+      "equities_ex_us": "Overweight",
+      "duration_ust": "Neutral",
+      "credit": "Overweight",
+      "gold_commodities": "Overweight",
+      "ai_infrastructure": "Overweight"
+    },
+    "flagship_trade": "Broaden, Income & Diversification: US + Japan/Europe equities + AI enterprise adopters + core credit",
+    "key_risk": "Narrow mega-cap index concentration if AI monetization lags spending"
+  },
+  {
+    "bank": "BlackRock Investment Institute",
+    "report_title": "2027 Global Outlook",
+    "published_date": "2026-12",
+    "source_url": "https://www.blackrock.com/us/individual/insights/blackrock-investment-institute/outlook",
+    "published_targets": {},
+    "stances": {
+      "equities_us": "Overweight",
+      "equities_ex_us": "Neutral",
+      "duration_ust": "Underweight",
+      "credit": "Overweight",
+      "gold_commodities": "Neutral",
+      "ai_infrastructure": "Overweight"
+    },
+    "flagship_trade": "AI buildout entering credit era: overweight US AI enablers & infrastructure financing vs long-end sovereign debt",
+    "key_risk": "Heavy sovereign debt issuance driving long-end Treasury term-premium spikes"
+  },
+  {
+    "bank": "BofA Global Research",
+    "report_title": "BofA Global Research Sees Steady Global Economic Growth in 2027, Boosted by Continued Strong AI Capex",
+    "published_date": "2026-12",
+    "source_url": "https://www.prnewswire.com/news-releases/bofa-global-research-sees-steady-global-economic-growth-in-2027-boosted-by-continued-strong-ai-capex-302954207.html",
+    "published_targets": {
+      "sp500_2027": 7800
+    },
+    "stances": {
+      "equities_us": "Neutral",
+      "equities_ex_us": "Overweight",
+      "duration_ust": "Neutral",
+      "credit": "Neutral",
+      "gold_commodities": "Overweight",
+      "ai_infrastructure": "Neutral"
+    },
+    "flagship_trade": "S&P 500 7,800 with slower earnings growth and continued AI investment",
+    "key_risk": "AI capex ROI shortfall ('Show Me' test) combined with fading stock buybacks"
+  },
+  {
+    "bank": "Deutsche Bank Chief Investment Office",
+    "report_title": "Perspectives 2027 - Annual Outlook",
+    "published_date": "2026-12",
+    "source_url": "https://wealth.db.com/dam/deutschewealth/insights/investing-insights/economic-and-market-outlook/2027/perspectives-annual-outlook-2027.pdf#page=31",
+    "published_targets": {
+      "sp500_2027": 8200,
+      "gold_oz_usd": 4500,
+      "stoxx600_2027": 700
+    },
+    "stances": {
+      "equities_us": "Overweight",
+      "equities_ex_us": "Overweight",
+      "duration_ust": "Underweight",
+      "credit": "Overweight",
+      "gold_commodities": "Overweight",
+      "ai_infrastructure": "Overweight"
+    },
+    "flagship_trade": "Resilient portfolios with exposure to US and European earnings growth",
+    "key_risk": "Geopolitical fragmentation and fiscal-policy shocks disrupting global GDP"
+  },
+  {
+    "bank": "Barclays Investment Bank",
+    "report_title": "Barclays Global Outlook Q1 2027: A Correction, Not a Collapse",
+    "published_date": "2026-11",
+    "source_url": "https://www.ib.barclays/research/global-outlook/q1-2027-a-correction-not-collapse.html",
+    "published_targets": {},
+    "stances": {
+      "equities_us": "Overweight",
+      "equities_ex_us": "Overweight",
+      "duration_ust": "Underweight",
+      "credit": "Neutral",
+      "gold_commodities": "Neutral",
+      "ai_infrastructure": "Overweight"
+    },
+    "flagship_trade": "Overweight equities over fixed income; selective AI compute demand while hedging mega-cap concentration",
+    "key_risk": "Mega-cap semiconductor valuation concentration and capex digestion pauses"
+  },
+  {
+    "bank": "UBS Global Wealth Management",
+    "report_title": "UBS Year Ahead 2027: Sustaining Resilience",
+    "published_date": "2026-11",
+    "source_url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20261118-ubs-year-ahead-2027.html",
+    "published_targets": {
+      "sp500_2027": 8200,
+      "gold_oz_usd": 5000
+    },
+    "stances": {
+      "equities_us": "Neutral",
+      "equities_ex_us": "Overweight",
+      "duration_ust": "Overweight",
+      "credit": "Overweight",
+      "gold_commodities": "Overweight",
+      "ai_infrastructure": "Overweight"
+    },
+    "flagship_trade": "Attractive Gold ($5,000/oz target) + quality fixed income + Eurozone rotation + AI power & electrical grid",
+    "key_risk": "Elevated equity expectations and AI monetization execution risk"
+  },
+  {
+    "bank": "Vanguard",
+    "report_title": "The AI Boom's Critical Next Phase",
+    "published_date": "2026-11",
+    "source_url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/vemo/ai-booms-critical-next-phase.html",
+    "published_targets": {},
+    "stances": {
+      "equities_us": "Underweight",
+      "equities_ex_us": "Overweight",
+      "duration_ust": "Overweight",
+      "credit": "Neutral",
+      "gold_commodities": "Neutral",
+      "ai_infrastructure": "Neutral"
+    },
+    "flagship_trade": "High-quality government bonds & non-US developed equities as US valuation cushion narrows during AI diffusion",
+    "key_risk": "Compressed US equity valuation cushion during the AI diffusion transition"
+  },
+  {
+    "bank": "Fidelity Investments",
+    "report_title": "2027 Sector Outlook: Which Sectors Should You Invest In?",
+    "published_date": "2026-11",
+    "source_url": "https://www.fidelity.com/learning-center/trading-investing/sector-outlook-2027",
+    "published_targets": {},
+    "stances": {
+      "equities_us": "Neutral",
+      "equities_ex_us": "Overweight",
+      "duration_ust": "Overweight",
+      "credit": "Overweight",
+      "gold_commodities": "Overweight",
+      "ai_infrastructure": "Overweight"
+    },
+    "flagship_trade": "Active sector rotation into cash-generative AI beneficiaries + high all-in yield fixed income",
+    "key_risk": "Late-cycle margin compression requiring active sector rotation"
+  },
+  {
+    "bank": "Wells Fargo Investment Institute",
+    "report_title": "Investment Strategy Report, November 23, 2026",
+    "published_date": "2026-11",
+    "source_url": "https://www.wellsfargomedia.com/im/ps/research/wfii/wfii_reports/investment_strategy/globalinvestmentstrategy112326.pdf",
+    "published_targets": {},
+    "stances": {
+      "equities_us": "Overweight",
+      "equities_ex_us": "Neutral",
+      "duration_ust": "Neutral",
+      "credit": "Overweight",
+      "gold_commodities": "Overweight",
+      "ai_infrastructure": "Overweight"
+    },
+    "flagship_trade": "Gold as a diversifier amid volatile real yields and central-bank demand",
+    "key_risk": "Tighter financial conditions exposing leveraged small-cap borrowers"
+  },
+  {
+    "bank": "Citigroup Global Insights",
+    "report_title": "European Road Ahead 2027: Shifting Gears, Staying on Course",
+    "published_date": "2026-12",
+    "source_url": "https://www.citigroup.com/global/insights/markets-edition-european-road-ahead-2027-shifting-gears-staying-on-course",
+    "published_targets": {
+      "stoxx600_2027": 730
+    },
+    "stances": {
+      "equities_us": "Neutral",
+      "equities_ex_us": "Overweight",
+      "duration_ust": "Neutral",
+      "credit": "Overweight",
+      "gold_commodities": "Neutral",
+      "ai_infrastructure": "Overweight"
+    },
+    "flagship_trade": "Overweight European large-cap quality (Stoxx 600 target 730) + industrial AI integration vs stretched US multiples",
+    "key_risk": "Valuation gravity on US mega-caps if corporate earnings normalize"
+  },
+  {
+    "bank": "PIMCO",
+    "report_title": "Charting the Year Ahead: Investment Ideas for 2027",
+    "published_date": "2026-12",
+    "source_url": "https://www.pimco.com/eu/en/insights/charting-the-year-ahead-investment-ideas-for-2027",
+    "published_targets": {},
+    "stances": {
+      "equities_us": "Neutral",
+      "equities_ex_us": "Neutral",
+      "duration_ust": "Overweight",
+      "credit": "Overweight",
+      "gold_commodities": "Neutral",
+      "ai_infrastructure": "Neutral"
+    },
+    "flagship_trade": "Diversify away from hidden cross-asset AI concentration into high-quality intermediate bonds & securitized credit",
+    "key_risk": "Hidden cross-asset AI concentration across equities, credit, and utilities"
+  },
+  {
+    "bank": "HSBC Asset Management",
+    "report_title": "2027 Global Investment Outlook",
+    "published_date": "2026-11",
+    "source_url": "https://fi.assetmanagement.hsbc.com/en/institutional-and-professional-investor/global-investment-outlook-2027",
+    "published_targets": {},
+    "stances": {
+      "equities_us": "Overweight",
+      "equities_ex_us": "Overweight",
+      "duration_ust": "Underweight",
+      "credit": "Overweight",
+      "gold_commodities": "Overweight",
+      "ai_infrastructure": "Overweight"
+    },
+    "flagship_trade": "High-quality IG corporate credit over sovereign duration + real assets/gold hedge + global AI adoption",
+    "key_risk": "Sovereign bond volatility from persistent fiscal deficits and debt supply"
+  },
+  {
+    "bank": "Invesco",
+    "report_title": "2027 Investment Outlook: Beyond Concentration",
+    "published_date": "2026-11",
+    "source_url": "https://www.invesco.com/content/dam/invesco/hk/en/pdf/insights/2026/november/invesco-2027-investment-outlook-beyond-concentration-november-2027.pdf",
+    "published_targets": {},
+    "stances": {
+      "equities_us": "Overweight",
+      "equities_ex_us": "Overweight",
+      "duration_ust": "Neutral",
+      "credit": "Overweight",
+      "gold_commodities": "Overweight",
+      "ai_infrastructure": "Overweight"
+    },
+    "flagship_trade": "The Broadening Trade: equal-weight equities, late cyclicals & value + income-generating multi-asset credit",
+    "key_risk": "Macro volatility interrupting the broadening trade into cyclicals and value"
+  },
+  {
+    "bank": "BNP Paribas Asset Management",
+    "report_title": "Investment Outlook 2027: Portfolio Implications",
+    "published_date": "2026-11",
+    "source_url": "https://www.bnpparibas-am.com/en-nl/portfolio-perspectives/outlook-2027-investment-implications/",
+    "published_targets": {},
+    "stances": {
+      "equities_us": "Overweight",
+      "equities_ex_us": "Overweight",
+      "duration_ust": "Underweight",
+      "credit": "Overweight",
+      "gold_commodities": "Overweight",
+      "ai_infrastructure": "Neutral"
+    },
+    "flagship_trade": "Inflation-linked bonds, gold & IG corporate credit over sovereign duration + selective global equity breadth",
+    "key_risk": "Structural inflation and European fiscal uncertainty pressuring sovereign debt"
+  }
+]

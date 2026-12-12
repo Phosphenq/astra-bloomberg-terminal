@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astra Bloomberg Terminal | GPT-6.3 Astra</title>
+  <link rel="icon" href="/static/icons/openai.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="terminal-shell">
+    <!-- Top Hardware Chassis Deck -->
+    <header class="top-chrome">
+      <div class="ticker-bar" aria-label="Live Multi-Asset Telemetry">
+        <div class="brand-tag">
+          <span class="brand-emblem" aria-hidden="true">
+            <img src="/static/icons/openai.svg" alt="" class="ico ico-inv">
+          </span>
+          <span class="brand-name">ASTRA TERMINAL</span>
+          <span class="vrule" aria-hidden="true"></span>
+          <span class="brand-model">
+            <img src="/static/icons/codex.svg" alt="" class="ico ico-sm ico-inv">
+            <span>GPT-6.3 ASTRA</span>
+          </span>
+        </div>
+        <div id="ticker-tape" class="ticker-tape"></div>
+        <div class="status-cluster">
+          <span id="top-fng-badge" class="macro-mini">F&amp;G --</span>
+          <span id="top-btcdom-badge" class="macro-mini">BTC DOM --</span>
+          <span class="vrule" aria-hidden="true"></span>
+          <span id="feed-mode-badge" class="mode-badge"><span class="live-dot" aria-hidden="true"></span>LOADING</span>
+          <span class="vrule" aria-hidden="true"></span>
+          <span id="clock-utc" class="clock-utc">--:--:-- UTC</span>
+        </div>
+      </div>
+
+      <!-- Machined <GO> Command Deck -->
+      <div class="command-bar">
+        <form id="go-form" class="go-form" autocomplete="off">
+          <span class="go-prompt" aria-hidden="true">&gt;</span>
+          <input
+            id="go-input"
+            type="text"
+            aria-label="Terminal GO command input"
+            placeholder="NVDA DES   AAPL DCF   NVDA BT   SENT   WST27   BTCUSDT GP   PINE"
+          >
+          <span class="go-hint" aria-hidden="true"><kbd>/</kbd><kbd>Ctrl+K</kbd></span>
+          <button type="submit" class="btn-go">GO ↵</button>
+        </form>
+        <div class="quick-tickers" aria-label="Quick Security Switch">
+          <button type="button" class="chip" data-sym="NVDA">NVDA</button>
+          <button type="button" class="chip" data-sym="AAPL"><img src="/static/icons/apple.svg" alt="" class="ico ico-xs ico-inv">AAPL</button>
+          <button type="button" class="chip" data-sym="MSFT">MSFT</button>
+          <button type="button" class="chip" data-sym="GOOGL">GOOGL</button>
+          <button type="button" class="chip" data-sym="SPY">SPY</button>
+          <button type="button" class="chip" data-sym="BTCUSDT"><img src="/static/icons/bitcoin.svg" alt="" class="ico ico-xs">BTC</button>
+          <button type="button" class="chip" data-sym="ETHUSDT"><img src="/static/icons/ethereum.svg" alt="" class="ico ico-xs">ETH</button>
+        </div>
+        <div class="command-actions">
+          <button type="button" id="btn-export-xlsx" class="btn-action btn-xlsx">
+            <img src="/static/icons/xlsx.svg" alt="" class="ico ico-sm">
+            <span>EXPORT .XLSX</span>
+          </button>
+          <button type="button" id="btn-open-cmd" class="btn-action" command="show-modal" commandfor="cmd-palette">
+            <kbd>F1</kbd>
+            <span>CMD</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tactile Bloomberg Function Key Strip (Modern Web Guidance) -->
+      <nav class="fn-bar" aria-label="Terminal Functions">
+        <div class="fn-tabs" role="tablist" aria-label="Terminal Workspaces">
+          <button type="button" role="tab" id="tab-desk" aria-selected="true" data-panel="panel-desk"><kbd>F2</kbd><span>DESK</span></button>
+          <button type="button" role="tab" id="tab-dcf" aria-selected="false" data-panel="panel-dcf"><kbd>F3</kbd><span>DCF / XBRL</span></button>
+          <button type="button" role="tab" id="tab-backtest" aria-selected="false" data-panel="panel-backtest"><kbd>F4</kbd><span>BACKTEST</span></button>
+          <button type="button" role="tab" id="tab-pulse" aria-selected="false" data-panel="panel-pulse"><kbd>F5</kbd><span>PULSE &amp; WIRE</span></button>
+          <button type="button" role="tab" id="tab-wst27" aria-selected="false" data-panel="panel-wst27"><kbd>F6</kbd><span>2027 OUTLOOKS</span></button>
+          <button type="button" role="tab" id="tab-screener" aria-selected="false" data-panel="panel-screener"><kbd>F7</kbd><span>SCREENER</span></button>
+          <button type="button" role="tab" id="tab-pine" aria-selected="false" data-panel="panel-pine">
+            <img src="/static/icons/tradingview.svg" alt="" class="ico ico-xs ico-inv"><kbd>F8</kbd><span>PINE v6</span>
+          </button>
+          <button type="button" role="tab" id="tab-memo" aria-selected="false" data-panel="panel-memo">
+            <img src="/static/icons/openai.svg" alt="" class="ico ico-xs ico-inv"><kbd>F9</kbd><span>ASTRA MEMO</span>
+          </button>
+        </div>
+        <div id="active-security-pill" class="active-security-pill">NVDA / NASDAQGS</div>
+      </nav>
+    </header>
+
+    <!-- Flush 1px Hairline Workspace Viewport -->
+    <main class="workspace">
+      <!-- PANEL 1: F2 DESK | 4-Quadrant Flush Instrument Matrix -->
+      <section id="panel-desk" role="tabpanel" aria-labelledby="tab-desk" tabindex="0">
+        <div class="panel-inner desk-grid">
+          <!-- Quadrant 1: Candlesticks + Trend Ribbon + VPVR + Zones + 30D MC + MACD -->
+          <article class="quad quad-chart">
+            <div class="quad-head">
+              <div class="quad-title-row">
+                <h2 id="chart-title">NVDA / NVIDIA Corporation</h2>
+                <span id="chart-price-badge" class="price-big">--</span>
+                <span id="chart-chg-badge" class="delta-pill">--</span>
+              </div>
+              <div class="quad-controls">
+                <label class="pill-switch">
+                  <input type="checkbox" id="chk-vwap" checked>
+                  <span class="switch-track" aria-hidden="true"></span>
+                  <span>Ribbon</span>
+                </label>
+                <label class="pill-switch pill-switch-vermilion">
+                  <input type="checkbox" id="chk-vpvr" checked>
+                  <span class="switch-track" aria-hidden="true"></span>
+                  <span>VPVR / Zones</span>
+                </label>
+                <label class="pill-switch pill-switch-amber">
+                  <input type="checkbox" id="chk-mc" checked>
+                  <span class="switch-track" aria-hidden="true"></span>
+                  <span>30D MC</span>
+                </label>
+                <span id="chart-crosshair-readout" class="crosshair-readout">OHLCV</span>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="price-canvas"></canvas>
+            </div>
+            <div id="mc-summary-strip" class="metric-strip"></div>
+          </article>
+
+          <!-- Quadrant 2: US Treasury Yield Curve + Polymarket Macro -->
+          <article class="quad quad-macro">
+            <div class="quad-head">
+              <div class="quad-title-row">
+                <h2>US Treasury Yield Curve (1M-30Y)</h2>
+                <span id="ust-regime-badge" class="tag-amber">--</span>
+              </div>
+              <div id="ust-spread-meta" class="meta-inline">2s10s --</div>
+            </div>
+            <div class="canvas-wrap canvas-wrap-sm">
+              <canvas id="yield-canvas"></canvas>
+            </div>
+            <div class="subhead-row">
+              <span>POLYMARKET MACRO ODDS</span>
+              <span id="poly-mode-tag" class="meta-inline">--</span>
+            </div>
+            <div id="poly-list" class="compact-list"></div>
+          </article>
+
+          <!-- Quadrant 3: SEC EDGAR XBRL & Live Valuation -->
+          <article class="quad quad-dcf">
+            <div class="quad-head">
+              <div class="quad-title-row">
+                <h2 id="dcf-quad-title">SEC EDGAR XBRL Valuation</h2>
+                <span id="dcf-verdict-badge" class="tag-emerald">--</span>
+              </div>
+              <div id="dcf-reverse-readout" class="meta-inline">Reverse-DCF CAGR --</div>
+            </div>
+            <div id="dcf-quad-body" class="dcf-quad-body"></div>
+          </article>
+
+          <!-- Quadrant 4: Fat-Tail Risk, SEC Forensics & Filings -->
+          <article class="quad quad-risk">
+            <div class="quad-head">
+              <div class="quad-title-row">
+                <h2>Tail Risk &amp; SEC Forensics</h2>
+                <span id="risk-regime-badge" class="tag-slate">--</span>
+              </div>
+              <div id="forensic-score-badge" class="meta-inline">Quality --</div>
+            </div>
+            <div id="risk-quad-body" class="risk-quad-body"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PANEL 2: F3 Full Interactive DCF + 5x5 Sensitivity + SEC XBRL History -->
+      <section id="panel-dcf" role="tabpanel" aria-labelledby="tab-dcf" hidden="until-found">
+        <div class="panel-inner full-stack">
+          <div class="dcf-full-grid">
+            <div class="quad">
+              <div class="quad-head">
+                <h2>Interactive 2-Stage DCF Assumptions</h2>
+                <button type="button" id="btn-export-xlsx-2" class="btn-action btn-xlsx">
+                  <img src="/static/icons/xlsx.svg" alt="" class="ico ico-sm">
+                  <span>DOWNLOAD LIVE .XLSX</span>
+                </button>
+              </div>
+              <div class="sliders-box">
+                <label class="slider-row">
+                  <span>WACC (Discount Rate)</span>
+                  <input type="range" class="pro-range" id="sl-wacc" min="6.0" max="15.0" step="0.25" value="10.0">
+                  <output id="out-wacc">10.00%</output>
+                </label>
+                <label class="slider-row">
+                  <span>5Y Explicit FCF CAGR</span>
+                  <input type="range" class="pro-range pro-range-emerald" id="sl-growth" min="2.0" max="35.0" step="0.5" value="18.0">
+                  <output id="out-growth">18.0%</output>
+                </label>
+                <label class="slider-row">
+                  <span>Perpetual Terminal Growth</span>
+                  <input type="range" class="pro-range" id="sl-tg" min="1.5" max="4.5" step="0.25" value="3.0">
+                  <output id="out-tg">3.00%</output>
+                </label>
+              </div>
+              <div id="dcf-scenarios-cards" class="scenario-grid"></div>
+            </div>
+            <div class="quad">
+              <div class="quad-head">
+                <h2>5x5 WACC vs Terminal Growth ($ / Share)</h2>
+                <span class="meta-inline">Jade = Above Spot / Coral = Below Spot</span>
+              </div>
+              <div id="dcf-sensitivity-table" class="sens-wrap"></div>
+            </div>
+          </div>
+          <div class="quad">
+            <div class="quad-head">
+              <h2>Audited SEC EDGAR XBRL Multi-Year History</h2>
+              <span id="sec-cik-label" class="meta-inline">CIK --</span>
+            </div>
+            <div id="sec-history-table" class="table-wrapper" tabindex="0" role="region" aria-label="SEC XBRL History"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: F4 Lookahead-Free Walk-Forward Backtester (Fees & Slippage) -->
+      <section id="panel-backtest" role="tabpanel" aria-labelledby="tab-backtest" hidden="until-found">
+        <div class="panel-inner full-stack">
+          <div class="quad">
+            <div class="quad-head">
+              <div class="quad-title-row">
+                <h2 id="bt-title">Walk-Forward Strategy Backtester (Next-Open Fills)</h2>
+                <span id="bt-dsr-badge" class="tag-amber">DSR(3) --</span>
+              </div>
+              <div class="bt-controls">
+                <div class="bt-strat-group" role="group" aria-label="Strategy selector">
+                  <button type="button" class="bt-seg-btn active" data-strat="trend_ribbon">TREND RIBBON</button>
+                  <button type="button" class="bt-seg-btn" data-strat="rsi_mean_reversion">RSI MEAN-REV</button>
+                  <button type="button" class="bt-seg-btn" data-strat="poc_breakout">POC BREAKOUT</button>
+                </div>
+                <label class="bt-num-field">
+                  <span>FEE bps</span>
+                  <input id="bt-fee" type="number" min="0" max="100" step="1" value="10">
+                </label>
+                <label class="bt-num-field">
+                  <span>SLIP bps</span>
+                  <input id="bt-slip" type="number" min="0" max="100" step="1" value="5">
+                </label>
+                <button type="button" id="btn-run-bt" class="btn-go">RUN BACKTEST</button>
+              </div>
+            </div>
+            <div id="bt-kpi-strip" class="metric-strip metric-strip-6"></div>
+            <div class="canvas-wrap canvas-wrap-bt">
+              <canvas id="backtest-canvas"></canvas>
+            </div>
+          </div>
+          <div class="quad">
+            <div class="quad-head">
+              <h2>Executed Round-Trip Trades (Zero Lookahead)</h2>
+              <span id="bt-cost-summary" class="meta-inline">Cost drag --</span>
+            </div>
+            <div id="bt-trades-wrap" class="table-wrapper" tabindex="0" role="region" aria-label="Backtest round trip trades"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: F5 Pulse, Fear & Greed, AI Signal Packet, Watchtower Alerts & Wire -->
+      <section id="panel-pulse" role="tabpanel" aria-labelledby="tab-pulse" hidden="until-found">
+        <div class="panel-inner pulse-grid">
+          <!-- Box 1: Cross-Asset Fear & Greed Radial Gauge + 5 Real Factors -->
+          <article class="quad">
+            <div class="quad-head">
+              <div class="quad-title-row">
+                <h2>Cross-Asset Fear &amp; Greed Index</h2>
+                <span id="fng-class-badge" class="tag-amber">--</span>
+              </div>
+              <span id="fng-meta-readout" class="meta-inline">VIX -- | BTC Dom --</span>
+            </div>
+            <div class="fng-layout">
+              <div class="fng-gauge-wrap">
+                <canvas id="fng-canvas"></canvas>
+              </div>
+              <div id="sentiment-factors" class="factor-list"></div>
+            </div>
+          </article>
+
+          <!-- Box 2: AI Agent Signal Packet (5 Conviction Checks + ATR Risk Map) -->
+          <article class="quad">
+            <div class="quad-head">
+              <div class="quad-title-row">
+                <h2 id="agent-pkt-title">AI Agent Signal Packet (5 Conviction Checks)</h2>
+                <span id="agent-bias-badge" class="tag-slate">--</span>
+              </div>
+              <span id="agent-score-readout" class="meta-inline">Score --/5</span>
+            </div>
+            <div id="agent-packet-box" class="agent-packet-box"></div>
+          </article>
+
+          <!-- Box 3: Persistent 24h Watchtower Alert Rules -->
+          <article class="quad">
+            <div class="quad-head">
+              <div class="quad-title-row">
+                <h2>Watchtower Price &amp; RSI Alerts</h2>
+                <span id="alerts-trig-badge" class="tag-emerald">0 TRIGGERED</span>
+              </div>
+              <span class="meta-inline">CLI: astraterm watch --cycles 60 --interval 60</span>
+            </div>
+            <form id="alert-create-form" class="alert-form">
+              <input id="alrt-sym" type="text" value="NVDA" aria-label="Alert symbol" placeholder="NVDA" required>
+              <select id="alrt-cond" aria-label="Alert condition">
+                <option value="price_above">Price &gt;=</option>
+                <option value="price_below">Price &lt;=</option>
+                <option value="rsi_below">RSI(14) &lt;=</option>
+                <option value="rsi_above">RSI(14) &gt;=</option>
+              </select>
+              <input id="alrt-val" type="number" step="0.01" value="135" aria-label="Alert threshold" required>
+              <input id="alrt-note" type="text" placeholder="Optional note" aria-label="Alert note">
+              <button type="submit" class="btn-go">ADD ALERT</button>
+            </form>
+            <div id="alerts-list" class="compact-list"></div>
+          </article>
+
+          <!-- Box 4: Live Yahoo Finance RSS & SEC EDGAR Breaking Wire -->
+          <article class="quad">
+            <div class="quad-head">
+              <div class="quad-title-row">
+                <h2 id="news-wire-title">Breaking Market &amp; SEC EDGAR Wire</h2>
+                <span id="news-mode-badge" class="tag-slate">--</span>
+              </div>
+              <span id="news-sent-summary" class="meta-inline">--</span>
+            </div>
+            <div id="news-wire-list" class="compact-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PANEL 5: F6 Wall Street 2027 Primary-Source Institutional Outlooks -->
+      <section id="panel-wst27" role="tabpanel" aria-labelledby="tab-wst27" hidden="until-found">
+        <div class="panel-inner full-stack">
+          <div class="quad">
+            <div class="quad-head">
+              <h2>Wall Street 2027 Scenario Matrix (18 Linked Reports)</h2>
+              <span id="wst-crowded-badge" class="tag-amber">--</span>
+            </div>
+            <div id="wst-targets-strip" class="metric-strip metric-strip-4"></div>
+            <div id="wst-matrix-bars" class="wst-matrix-grid"></div>
+          </div>
+          <div class="quad">
+            <div class="quad-head">
+              <h2>Primary-Source Reports &amp; Flagship 2027 Themes</h2>
+              <span id="wst-source-note" class="meta-inline">Illustrative OW/NEU/UW normalization across 18 linked 2027 reports; verify exact house wording in source links.</span>
+            </div>
+            <div id="wst-banks-wrap" class="table-wrapper" tabindex="0" role="region" aria-label="18 Investment Bank 2027 Outlooks"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 6: F7 Multi-Asset Sortable Screener (Modern Web Guidance) -->
+      <section id="panel-screener" role="tabpanel" aria-labelledby="tab-screener" hidden="until-found">
+        <div class="panel-inner full-stack">
+          <div class="quad">
+            <div class="quad-head">
+              <h2>Multi-Asset Institutional Screener (Click Column Headers to Sort)</h2>
+              <span id="screener-count-badge" class="meta-inline">-- instruments</span>
+            </div>
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="screener-caption">
+              <table id="screener-table" class="data-table">
+                <caption id="screener-caption" class="sr-only">Multi-asset institutional equity, ETF, and crypto screener</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-type="text"><button type="button" commandfor="screener-table" command="--sort" aria-description="Sortable">Ticker</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="screener-table" command="--sort" aria-description="Sortable">Asset Class</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="screener-table" command="--sort" aria-description="Sortable">Price ($)</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="screener-table" command="--sort" aria-description="Sortable">1D / 24H %</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="screener-table" command="--sort" aria-description="Sortable">1M Ret %</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="screener-table" command="--sort" aria-description="Sortable">Ann Vol %</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="screener-table" command="--sort" aria-description="Sortable">RSI (14)</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="screener-table" command="--sort" aria-description="Sortable">Sharpe</button></th>
+                  </tr>
+                </thead>
+                <tbody id="screener-tbody"></tbody>
+              </table>
+            </div>
+            <div id="screener-status" role="status" class="sr-only"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 7: F8 TradingView Pine Script v6 Export -->
+      <section id="panel-pine" role="tabpanel" aria-labelledby="tab-pine" hidden="until-found">
+        <div class="panel-inner full-stack">
+          <div class="quad">
+            <div class="quad-head">
+              <div class="quad-title-row">
+                <img src="/static/icons/tradingview.svg" alt="" class="ico ico-sm ico-inv">
+                <h2 id="pine-title">TradingView Pine Script v6 Institutional Overlay</h2>
+                <span id="pine-valid-badge" class="tag-emerald">SYNTAX CHECKED v6</span>
+              </div>
+              <button type="button" id="btn-copy-pine" class="btn-go">COPY PINE v6</button>
+            </div>
+            <p class="panel-note">Includes three EMAs, VWAP, RSI signals and calibrated price levels. Run the generated script in TradingView’s Pine Editor to verify compilation.</p>
+            <pre id="pine-code" class="code-box"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 8: F9 GPT-6.3 Astra Investment Committee Memo -->
+      <section id="panel-memo" role="tabpanel" aria-labelledby="tab-memo" hidden="until-found">
+        <div class="panel-inner full-stack">
+          <div class="quad">
+            <div class="quad-head">
+              <div class="quad-title-row">
+                <img src="/static/icons/openai.svg" alt="" class="ico ico-sm ico-inv">
+                <h2 id="memo-title">GPT-6.3 Astra Investment Committee Memo</h2>
+              </div>
+              <span id="memo-engine-badge" class="tag-emerald">--</span>
+            </div>
+            <div id="memo-body" class="memo-body"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Hardware Status Bus -->
+    <footer class="bottom-strip">
+      <div class="strip-left">
+        <img src="/static/icons/openai.svg" alt="" class="ico ico-xs ico-inv">
+        <span>GPT-6.3 ASTRA</span>
+        <span class="vrule" aria-hidden="true"></span>
+        <span>YAHOO</span>
+        <span>BINANCE L2</span>
+        <span>SEC EDGAR XBRL</span>
+        <span>US TREASURY</span>
+        <span>POLYMARKET</span>
+        <span>FEAR &amp; GREED</span>
+        <span>24 MCP TOOLS</span>
+      </div>
+      <div class="strip-right">
+        <span><kbd>/</kbd> Command</span>
+        <span><kbd>Ctrl+K</kbd> Palette</span>
+        <span><kbd>F2-F9</kbd> Workspaces</span>
+        <span>Research Only</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Native Command Palette Modal (<dialog closedby="any"> per Modern Web Guidance) -->
+  <dialog id="cmd-palette" closedby="any" aria-labelledby="cmd-title" class="cmd-dialog">
+    <form method="dialog" class="cmd-shell">
+      <div class="cmd-head">
+        <div class="quad-title-row">
+          <img src="/static/icons/openai.svg" alt="" class="ico ico-sm ico-inv">
+          <h1 id="cmd-title">Astra Terminal &lt;GO&gt; Command Palette</h1>
+        </div>
+        <button type="submit" value="cancel" class="btn-close" aria-label="Close command palette">ESC</button>
+      </div>
+      <input
+        id="cmd-filter"
+        type="search"
+        autofocus
+        aria-label="Filter Bloomberg commands or tickers"
+        placeholder="Type command or ticker (NVDA DCF, NVDA BT, SENT, BTCUSDT GP, WST27)..."
+      >
+      <div id="cmd-list" class="cmd-list"></div>
+    </form>
+  </dialog>
+
+  <script src="/static/terminal.js"></script>
+</body>
+</html>

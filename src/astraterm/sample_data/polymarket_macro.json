@@ -1,0 +1,290 @@
+[
+  {
+    "id": "567621",
+    "question": "Will China invade Taiwan by end of 2026?",
+    "slug": "will-china-invade-taiwan-before-2027",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.0045,
+      0.9955
+    ],
+    "volume_usd": 48774395.29,
+    "liquidity_usd": 259353.99,
+    "end_date": "2027-01-01"
+  },
+  {
+    "id": "665374",
+    "question": "Will the U.S. invade Iran before 2027?",
+    "slug": "will-the-us-invade-iran-before-2027",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.018,
+      0.982
+    ],
+    "volume_usd": 83621618.37,
+    "liquidity_usd": 424667.19,
+    "end_date": "2027-01-01"
+  },
+  {
+    "id": "561247",
+    "question": "Will Tim Walz win the 2028 US Presidential Election?",
+    "slug": "will-tim-walz-win-the-2028-us-presidential-election",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.0005,
+      0.9995
+    ],
+    "volume_usd": 44994703.18,
+    "liquidity_usd": 2289667.65,
+    "end_date": "2028-11-08"
+  },
+  {
+    "id": "561248",
+    "question": "Will Vivek Ramaswamy win the 2028 US Presidential Election?",
+    "slug": "will-vivek-ramaswamy-win-the-2028-us-presidential-election",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.0005,
+      0.9995
+    ],
+    "volume_usd": 38600141.82,
+    "liquidity_usd": 1016612.98,
+    "end_date": "2028-11-08"
+  },
+  {
+    "id": "559670",
+    "question": "Will Gina Raimondo win the 2028 Democratic presidential nomination?",
+    "slug": "will-gina-raimondo-win-the-2028-democratic-presidential-nomination-676",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.0015,
+      0.9985
+    ],
+    "volume_usd": 36270088.62,
+    "liquidity_usd": 1297892.44,
+    "end_date": "2028-11-08"
+  },
+  {
+    "id": "561242",
+    "question": "Will Tulsi Gabbard win the 2028 US Presidential Election?",
+    "slug": "will-tulsi-gabbard-win-the-2028-us-presidential-election",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.0005,
+      0.9995
+    ],
+    "volume_usd": 35835194.02,
+    "liquidity_usd": 1293217.52,
+    "end_date": "2028-11-08"
+  },
+  {
+    "id": "561249",
+    "question": "Will Greg Abbott win the 2028 US Presidential Election?",
+    "slug": "will-greg-abbott-win-the-2028-us-presidential-election",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.0005,
+      0.9995
+    ],
+    "volume_usd": 35483127.17,
+    "liquidity_usd": 2587374.27,
+    "end_date": "2028-11-08"
+  },
+  {
+    "id": "561240",
+    "question": "Will Stephen Smith win the 2028 US Presidential Election?",
+    "slug": "will-stephen-smith-win-the-2028-us-presidential-election",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.0005,
+      0.9995
+    ],
+    "volume_usd": 34167257.96,
+    "liquidity_usd": 906860.92,
+    "end_date": "2028-11-08"
+  },
+  {
+    "id": "663583",
+    "question": "Will the Iranian regime fall before 2027?",
+    "slug": "will-the-iranian-regime-fall-by-the-end-of-2026",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.0085,
+      0.9915
+    ],
+    "volume_usd": 32993780.92,
+    "liquidity_usd": 518690.35,
+    "end_date": "2027-01-01"
+  },
+  {
+    "id": "561245",
+    "question": "Will Nikki Haley win the 2028 US Presidential Election?",
+    "slug": "will-nikki-haley-win-the-2028-us-presidential-election",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.0025,
+      0.9975
+    ],
+    "volume_usd": 32627403.01,
+    "liquidity_usd": 374585.16,
+    "end_date": "2028-11-08"
+  },
+  {
+    "id": "560317",
+    "question": "Putin out as President of Russia by December 31, 2026?",
+    "slug": "putin-out-before-2027-346",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.005,
+      0.995
+    ],
+    "volume_usd": 29742338.83,
+    "liquidity_usd": 263185.45,
+    "end_date": "2027-01-01"
+  },
+  {
+    "id": "561238",
+    "question": "Will Glenn Youngkin win the 2028 US Presidential Election?",
+    "slug": "will-glenn-youngkin-win-the-2028-us-presidential-election",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.0055,
+      0.9945
+    ],
+    "volume_usd": 29337643.06,
+    "liquidity_usd": 237567.59,
+    "end_date": "2028-11-08"
+  },
+  {
+    "id": "561250",
+    "question": "Will Elon Musk win the 2028 US Presidential Election?",
+    "slug": "will-elon-musk-win-the-2028-us-presidential-election",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.002,
+      0.998
+    ],
+    "volume_usd": 28605181.63,
+    "liquidity_usd": 1178340.82,
+    "end_date": "2028-11-08"
+  },
+  {
+    "id": "561256",
+    "question": "Will Zohran Mamdani win the 2028 US Presidential Election?",
+    "slug": "will-zohran-mamdani-win-the-2028-us-presidential-election",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.0015,
+      0.9985
+    ],
+    "volume_usd": 23298223.31,
+    "liquidity_usd": 1066192.58,
+    "end_date": "2028-11-08"
+  },
+  {
+    "id": "1144471",
+    "question": "Will Satoshi move any Bitcoin in 2026?",
+    "slug": "will-satoshi-move-any-bitcoin-in-2026",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.0125,
+      0.9875
+    ],
+    "volume_usd": 21857662.07,
+    "liquidity_usd": 285907.73,
+    "end_date": "2027-01-01"
+  },
+  {
+    "id": "561257",
+    "question": "Will Michelle Obama win the 2028 US Presidential Election?",
+    "slug": "will-michelle-obama-win-the-2028-us-presidential-election",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.0055,
+      0.9945
+    ],
+    "volume_usd": 20211168.39,
+    "liquidity_usd": 817546.17,
+    "end_date": "2028-11-08"
+  },
+  {
+    "id": "561229",
+    "question": "Will JD Vance win the 2028 US Presidential Election?",
+    "slug": "will-jd-vance-win-the-2028-us-presidential-election",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.0885,
+      0.9115
+    ],
+    "volume_usd": 20155119.31,
+    "liquidity_usd": 909178.87,
+    "end_date": "2028-11-08"
+  },
+  {
+    "id": "561237",
+    "question": "Will Andy Beshear win the 2028 US Presidential Election?",
+    "slug": "will-andy-beshear-win-the-2028-us-presidential-election",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "prices": [
+      0.0175,
+      0.9825
+    ],
+    "volume_usd": 19648318.54,
+    "liquidity_usd": 316185.74,
+    "end_date": "2028-11-08"
+  }
+]

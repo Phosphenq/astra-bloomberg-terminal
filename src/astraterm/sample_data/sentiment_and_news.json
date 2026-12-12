@@ -1,0 +1,172 @@
+{
+  "captured_utc": "2026-12-12T14:17:27Z",
+  "crypto_fng": {
+    "score": 7,
+    "label": "Extreme Fear",
+    "history_14d": [
+      {
+        "value": 7,
+        "classification": "Extreme Fear",
+        "timestamp": 1797033600
+      },
+      {
+        "value": 5,
+        "classification": "Extreme Fear",
+        "timestamp": 1796947200
+      },
+      {
+        "value": 5,
+        "classification": "Extreme Fear",
+        "timestamp": 1796860800
+      },
+      {
+        "value": 5,
+        "classification": "Extreme Fear",
+        "timestamp": 1796774400
+      },
+      {
+        "value": 7,
+        "classification": "Extreme Fear",
+        "timestamp": 1796688000
+      },
+      {
+        "value": 6,
+        "classification": "Extreme Fear",
+        "timestamp": 1796601600
+      },
+      {
+        "value": 8,
+        "classification": "Extreme Fear",
+        "timestamp": 1796515200
+      },
+      {
+        "value": 9,
+        "classification": "Extreme Fear",
+        "timestamp": 1796428800
+      },
+      {
+        "value": 6,
+        "classification": "Extreme Fear",
+        "timestamp": 1796342400
+      },
+      {
+        "value": 13,
+        "classification": "Extreme Fear",
+        "timestamp": 1796256000
+      },
+      {
+        "value": 12,
+        "classification": "Extreme Fear",
+        "timestamp": 1796169600
+      },
+      {
+        "value": 12,
+        "classification": "Extreme Fear",
+        "timestamp": 1796083200
+      },
+      {
+        "value": 19,
+        "classification": "Extreme Fear",
+        "timestamp": 1795996800
+      },
+      {
+        "value": 11,
+        "classification": "Extreme Fear",
+        "timestamp": 1795910400
+      }
+    ]
+  },
+  "crypto_global": {
+    "btc_dominance_pct": 54.46,
+    "eth_dominance_pct": 10.15,
+    "total_market_cap_t": 1.77,
+    "total_volume_24h_b": 53.13,
+    "market_cap_change_24h_pct": -0.65
+  },
+  "headlines": [
+    {
+      "title": "The stock market is losing its most important asset. Investors should be worried.",
+      "url": "https://finance.yahoo.com/markets/article/the-stock-market-is-losing-its-most-important-asset-investors-should-be-worried-130000824.html?.tsrc=rss",
+      "published": "Sat, 12 Dec 2026 13:00:00 +0000",
+      "source": "Yahoo Finance RSS"
+    },
+    {
+      "title": "1 Brilliant Growth ETF to Buy Before It Soars 31%, According to Wall Street Analysts",
+      "url": "https://www.fool.com/investing/2026/12/12/1-brilliant-growth-etf-to-buy-before-soars-according-to-wall-street-analysts/?.tsrc=rss",
+      "published": "Sat, 12 Dec 2026 13:12:02 +0000",
+      "source": "Yahoo Finance RSS"
+    },
+    {
+      "title": "Nvidia Scandal Puts Cisco Stock And AI Security Shares In Focus",
+      "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-scandal-puts-cisco-stock-130907789.html?.tsrc=rss",
+      "published": "Sat, 12 Dec 2026 13:09:07 +0000",
+      "source": "Yahoo Finance RSS"
+    },
+    {
+      "title": "Nvidia's Business Model Faces Major Overhaul",
+      "url": "https://finance.yahoo.com/video/nvidias-business-model-faces-major-125934046.html?.tsrc=rss",
+      "published": "Sat, 12 Dec 2026 12:59:34 +0000",
+      "source": "Yahoo Finance RSS"
+    },
+    {
+      "title": "Nvidia\u2019s 10-Q Warning Is \u201cVery, Very Bearish\u201d for Neoclouds, per a Market Analyst. CoreWeave Holders Should Worry",
+      "url": "https://www.tikr.com/blog/nvidias-10-q-warning-is-very-very-bearish-for-neoclouds-per-a-market-analyst-coreweave-holders-should-worry?ref=yahoofinance&tlnk=yf-261212-ww2j9fp6&.tsrc=rss",
+      "published": "Sat, 12 Dec 2026 12:36:37 +0000",
+      "source": "Yahoo Finance RSS"
+    },
+    {
+      "title": "Jensen Huang Says Nvidia's Vera Rubin Platform Will Generate $40 Billion in Revenue Per Gigawatt, Up From $25 Billion for Grace Blackwell. What That Means for Nvidia's Growth Runway.",
+      "url": "https://www.fool.com/investing/2026/12/12/jensen-huang-says-nvidia-s-next-gen-vera-rubin-platform-will-generate-usd40-billion-in-revenue-per-gigawatt-up-from-usd25-billion-for-grace-blackwell-what-that-means-for-nvidia-s-growth-runway/?.tsrc=rss",
+      "published": "Sat, 12 Dec 2026 12:27:02 +0000",
+      "source": "Yahoo Finance RSS"
+    },
+    {
+      "title": "Broadcom Just Proved Why It's a Better Buy Than Nvidia for 2027",
+      "url": "https://www.fool.com/investing/2026/12/12/broadcom-just-proved-why-it-s-a-better-buy-than-nvidia-for-2027/?.tsrc=rss",
+      "published": "Sat, 12 Dec 2026 12:23:01 +0000",
+      "source": "Yahoo Finance RSS"
+    },
+    {
+      "title": "OpenAI Could Be the Biggest IPO of 2027. Here's What the Anthropic and SpaceX IPOs Taught Me.",
+      "url": "https://www.fool.com/investing/2026/12/12/openai-could-be-the-biggest-ipo-of-2027-here-s-what-the-anthropic-and-spacex-ipos-taught-me/?.tsrc=rss",
+      "published": "Sat, 12 Dec 2026 13:31:02 +0000",
+      "source": "Yahoo Finance RSS"
+    },
+    {
+      "title": "The Space Launch Deficit Is Getting Bad, and Satellite Customers Are Getting Desperate",
+      "url": "https://www.fool.com/investing/2026/12/12/the-space-launch-deficit-is-getting-bad-and-satellite-customers-are-getting-desperate/?.tsrc=rss",
+      "published": "Sat, 12 Dec 2026 13:28:02 +0000",
+      "source": "Yahoo Finance RSS"
+    },
+    {
+      "title": "Is the Bitcoin Crash a Buying Opportunity?",
+      "url": "https://www.fool.com/investing/2026/12/12/is-the-bitcoin-crash-a-buying-opportunity/?.tsrc=rss",
+      "published": "Sat, 12 Dec 2026 13:00:01 +0000",
+      "source": "Yahoo Finance RSS"
+    },
+    {
+      "title": "OpenAI\u2019s Big Customers Are Pulling Back on GPT-6.2 Astra. That\u2019s a Problem for Oracle Stock",
+      "url": "https://247wallst.com/investing/2026/12/12/openais-big-customers-are-pulling-back-on-gpt-6-2-astra-thats-a-problem-for-oracle-stock/?.tsrc=rss",
+      "published": "Sat, 12 Dec 2026 12:43:19 +0000",
+      "source": "Yahoo Finance RSS"
+    },
+    {
+      "title": "If the Stock Market\u2019s Correction Turns Into a Crash, History Says This Sector Is the Place to Be",
+      "url": "https://www.fool.com/investing/2026/12/12/if-the-stock-markets-correction-turns-into-a-crash-history-says-this-sector-is-the-place-to-be/?.tsrc=rss",
+      "published": "Sat, 12 Dec 2026 12:38:02 +0000",
+      "source": "Yahoo Finance RSS"
+    },
+    {
+      "title": "Is xAI Broadcom\u2019s Mystery Fifth AI Customer? Two Analysts Think So",
+      "url": "https://247wallst.com/investing/2026/12/12/is-xai-broadcoms-mystery-fifth-ai-customer-two-analysts-think-so/?.tsrc=rss",
+      "published": "Sat, 12 Dec 2026 12:32:24 +0000",
+      "source": "Yahoo Finance RSS"
+    },
+    {
+      "title": "Jensen Huang Faces Congress, Elon Musk Mocks SPCX-TSLA Merger Collapse, Sundar Pichai Bets On Quantum: Mag 7 Voices This Week",
+      "url": "https://stocktwits.com/news-articles/markets/equity/jensen-huang-faces-congress-elon-musk-mocks-spcx-tsla-merger-collapse-sundar-pichai-bets-on-quantum-mag-7-voices-this-week/cN5qiscR9zK?.tsrc=rss",
+      "published": "Sat, 12 Dec 2026 12:30:00 +0000",
+      "source": "Yahoo Finance RSS"
+    }
+  ]
+}

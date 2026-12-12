@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<title>Astra Bloomberg Terminal | Tactile Instrument Monolith Studio</title>
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("FONTS/BricolageGrotesque-Regular.ttf") format("truetype"); font-weight: 400; }
+  @font-face { font-family: "Bricolage Grotesque"; src: url("FONTS/BricolageGrotesque-Bold.ttf") format("truetype"); font-weight: 700; }
+  @font-face { font-family: "Instrument Sans"; src: url("FONTS/InstrumentSans-Regular.ttf") format("truetype"); font-weight: 400; }
+  @font-face { font-family: "Instrument Sans"; src: url("FONTS/InstrumentSans-Bold.ttf") format("truetype"); font-weight: 700; }
+  @font-face { font-family: "Geist Mono"; src: url("FONTS/GeistMono-Regular.ttf") format("truetype"); font-weight: 400; }
+  @font-face { font-family: "Geist Mono"; src: url("FONTS/GeistMono-Bold.ttf") format("truetype"); font-weight: 700; }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #0A0A0B;
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  .inv { filter: brightness(0) invert(0.95); }
+  .mono { font-family: "Geist Mono", monospace; font-variant-numeric: tabular-nums; }
+  .display { font-family: "Bricolage Grotesque", sans-serif; }
+
+  /* Crisp Official Brand Stamps (zero glossy iOS squircles, zero neon blur) */
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .stamp-openai { background: #10A37F; }
+  .stamp-carbon { background: #18191D; border: 1px solid #32343A; }
+  .stamp-ink { background: #111113; }
+  .stamp-paper { background: #FFFFFF; border: 1px solid #CFCAC0; }
+
+  .go-keycap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #FF5A1F;
+    color: #0A0A0B;
+    font-family: "Geist Mono", monospace;
+    font-weight: 700;
+    border-radius: 4px;
+    box-shadow: 0 3px 0 #9E2F08, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .hw-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  /* =====================================================================
+     CARDS 1 & 2: SWISS INSTRUMENT SPECIFICATION DIPTYCH (1600 x 680)
+     ===================================================================== */
+  .banner {
+    width: 1600px;
+    height: 680px;
+    padding: 20px;
+    display: flex;
+  }
+  .banner.dark {
+    background: #0A0A0B;
+    color: #EFECE6;
+    --line: #26272C;
+    --line-strong: #35373E;
+    --surface: #111113;
+    --well: #16171A;
+    --muted: #93908A;
+    --key-bg: #18191D;
+  }
+  .banner.light {
+    background: #F2EFE9;
+    color: #111113;
+    --line: #CFCAC0;
+    --line-strong: #111113;
+    --surface: #FAF8F5;
+    --well: #ECE8DF;
+    --muted: #58554F;
+    --key-bg: #FAF8F5;
+  }
+
+  .b-frame {
+    flex: 1;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    display: grid;
+    grid-template-rows: 50px 1fr;
+    overflow: hidden;
+  }
+
+  .b-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    border-bottom: 1px solid var(--line);
+    background: var(--well);
+  }
+  .b-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: "Geist Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .b-vrule {
+    width: 1px;
+    height: 16px;
+    background: var(--line-strong);
+  }
+  .b-submeta {
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+  }
+  .b-keys {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .banner.dark .hw-key {
+    background: var(--key-bg);
+    border: 1px solid #32343A;
+    color: #EFECE6;
+    box-shadow: 0 1px 0 #050506;
+  }
+  .banner.light .hw-key {
+    background: var(--key-bg);
+    border: 1px solid #B9B3A7;
+    color: #111113;
+    box-shadow: 0 1px 0 #B9B3A7;
+  }
+
+  .b-body {
+    display: grid;
+    grid-template-columns: 686px 1fr;
+    min-height: 0;
+  }
+
+  .b-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--line);
+    min-height: 0;
+  }
+  .b-copy {
+    padding: 40px 36px 24px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .b-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Geist Mono", monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #FF5A1F;
+  }
+  .b-title {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 66px;
+    font-weight: 700;
+    line-height: 0.94;
+    letter-spacing: -0.036em;
+  }
+  .b-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .b-desc {
+    font-size: 18px;
+    line-height: 1.46;
+    color: var(--muted);
+    max-width: 495px;
+  }
+
+  /* Flush 5-cell Hardware Integration Strip (zero floating squircles) */
+  .b-dock {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid var(--line);
+    background: var(--line);
+    gap: 1px;
+  }
+  .b-dock-cell {
+    background: var(--well);
+    padding: 16px 8px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+  }
+  .b-dock-cell span {
+    font-family: "Geist Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  /* Right Column: Unobstructed Machined Instrument Viewport + Bottom Telemetry */
+  .b-right {
+    display: grid;
+    grid-template-rows: 1fr 48px;
+    min-height: 0;
+    background: var(--bg-well, #0B0B0D);
+  }
+  .banner.dark .b-right { background: #0C0C0E; }
+  .banner.light .b-right { background: #E7E3DA; }
+
+  .b-viewport {
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .b-screen-bezel {
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--line-strong);
+    background: #0A0A0B;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .b-screen-bezel img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .b-telemetry {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+    background: var(--line);
+    gap: 1px;
+  }
+  .b-tel-cell {
+    background: var(--surface);
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+  }
+  .b-tel-k { color: var(--muted); font-size: 10px; letter-spacing: 0.05em; }
+  .b-tel-v { font-weight: 700; }
+
+  /* =====================================================================
+     CARD 3: MINERAL PRESS & CARBON TRIPTYCH (1600 x 840)
+     ===================================================================== */
+  .triptych-sheet {
+    width: 1600px;
+    height: 840px;
+    background: #F2EFE9;
+    color: #111113;
+    padding: 26px 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .ts-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #111113;
+  }
+  .ts-header h1 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  .ts-header-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: "Geist Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .ts-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.14fr 1fr;
+    border: 1.5px solid #111113;
+    background: #111113;
+    gap: 1.5px;
+    min-height: 0;
+  }
+
+  .ts-plate {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 26px;
+    min-height: 0;
+  }
+  .ts-light { background: #FAF8F5; color: #111113; }
+  .ts-dark { background: #111113; color: #EFECE6; }
+
+  .plate-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(17, 17, 19, 0.16);
+  }
+  .ts-dark .plate-top { border-bottom-color: #2A2B30; }
+
+  .plate-logos {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .plate-tag {
+    font-family: "Geist Mono", monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    padding: 4px 8px;
+    border: 1px solid #111113;
+  }
+  .ts-dark .plate-tag {
+    border-color: #FF5A1F;
+    color: #FF5A1F;
+  }
+
+  .plate-title {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    margin-top: 16px;
+  }
+  .plate-sub {
+    font-size: 14px;
+    line-height: 1.45;
+    color: #55524C;
+    margin-top: 8px;
+  }
+  .ts-dark .plate-sub { color: #9C9992; }
+
+  .prompt-box {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: #F2EFE9;
+    border-left: 3px solid #FF5A1F;
+    font-family: "Geist Mono", monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #111113;
+  }
+
+  .spec-table {
+    margin-top: 16px;
+    border-top: 1px solid #CFCAC0;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid #DFDAD0;
+    font-family: "Geist Mono", monospace;
+    font-size: 12px;
+  }
+  .spec-k { color: #646058; font-size: 11px; letter-spacing: 0.04em; }
+  .spec-v { font-weight: 700; color: #111113; }
+
+  /* Raw Instrument CLI Console (NO fake macOS red-yellow-green dots) */
+  .cli-well {
+    margin-top: 16px;
+    background: #09090A;
+    border: 1px solid #28292E;
+    padding: 16px 18px;
+    font-family: "Geist Mono", monospace;
+    font-size: 12.2px;
+    line-height: 1.66;
+    color: #DFDCD6;
+    white-space: pre;
+    overflow: hidden;
+  }
+  .c-p { color: #FF5A1F; font-weight: 700; }
+  .c-ok { color: #2ECC8F; font-weight: 700; }
+  .c-g { color: #E5A93C; font-weight: 700; }
+  .c-r { color: #EE5D52; font-weight: 700; }
+  .c-m { color: #7C7A74; }
+
+  .mcp-grid-4 {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #28292E;
+    border: 1px solid #28292E;
+  }
+  .mcp-cell {
+    background: #16171A;
+    padding: 10px 12px;
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    color: #EFECE6;
+  }
+  .mcp-cell small {
+    display: block;
+    color: #8A8884;
+    font-size: 10px;
+    margin-top: 2px;
+  }
+
+  .mini-canvas-box {
+    margin-top: 16px;
+    height: 224px;
+    background: #0D0D0F;
+    border: 1.5px solid #111113;
+    display: flex;
+    flex-direction: column;
+  }
+  .mini-canvas-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #232428;
+    font-family: "Geist Mono", monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #EFECE6;
+  }
+  .mini-canvas-box canvas {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .plate-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(17, 17, 19, 0.16);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #55524C;
+  }
+  .ts-dark .plate-footer {
+    border-top-color: #2A2B30;
+    color: #9C9992;
+  }
+
+  /* =====================================================================
+     CARDS 4 & 5: ORTHOGONAL SCHEMATIC BUS BLUEPRINT (1600 x 740)
+     ===================================================================== */
+  .arch {
+    width: 1600px;
+    height: 740px;
+    padding: 20px;
+    display: flex;
+  }
+  .arch.dark {
+    background: #0A0A0B;
+    color: #EFECE6;
+    --line: #25262B;
+    --line-strong: #383A42;
+    --surface: #111113;
+    --well: #16171A;
+    --muted: #8E8B84;
+    --bus: #3A3C44;
+  }
+  .arch.light {
+    background: #F2EFE9;
+    color: #111113;
+    --line: #CFCAC0;
+    --line-strong: #111113;
+    --surface: #FAF8F5;
+    --well: #ECE8DF;
+    --muted: #5A5751;
+    --bus: #9F9A90;
+  }
+
+  .arch-frame {
+    flex: 1;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    display: grid;
+    grid-template-rows: 58px 1fr;
+    overflow: hidden;
+  }
+  .arch-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 28px;
+    border-bottom: 1px solid var(--line);
+    background: var(--well);
+  }
+  .arch-head h1 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  .arch-stage {
+    position: relative;
+    padding: 28px 36px;
+    display: grid;
+    grid-template-columns: 370px 1fr 370px;
+    align-items: center;
+    gap: 64px;
+  }
+  .arch-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .arch-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+  }
+  .arch-col-label {
+    font-family: "Geist Mono", monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #FF5A1F;
+    margin-bottom: 2px;
+  }
+  .arch-node {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 15px;
+    background: var(--well);
+    border: 1px solid var(--line-strong);
+  }
+  .code-stamp {
+    width: 44px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .arch.dark .code-stamp {
+    background: #0A0A0B;
+    border: 1px solid #35373E;
+    color: #E5A93C;
+  }
+  .arch.light .code-stamp {
+    background: #111113;
+    border: 1px solid #111113;
+    color: #EFECE6;
+  }
+  .arch-node h3 { font-family: "Bricolage Grotesque", sans-serif; font-size: 16px; font-weight: 700; }
+  .arch-node p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .arch-hub {
+    position: relative;
+    z-index: 2;
+    border: 1.5px solid #FF5A1F;
+    background: var(--well);
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .hub-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hub-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .hub-mod {
+    background: var(--surface);
+    padding: 14px 15px;
+  }
+  .hub-mod strong {
+    display: block;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .hub-mod span {
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* =====================================================================
+     CARD 6: NVDA INSTITUTIONAL QUANTITATIVE TEAR-SHEET (1600 x 720)
+     ===================================================================== */
+  .qreport {
+    width: 1600px;
+    height: 720px;
+    background: #0A0A0B;
+    color: #EFECE6;
+    padding: 20px;
+    display: flex;
+  }
+  .qr-frame {
+    flex: 1;
+    border: 1px solid #32343A;
+    background: #111113;
+    display: grid;
+    grid-template-rows: 64px 1fr;
+    overflow: hidden;
+  }
+  .qr-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    background: #16171A;
+    border-bottom: 1px solid #26272C;
+  }
+  .qr-title-cluster {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .qr-title-cluster h1 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  .qr-kpis {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    font-family: "Geist Mono", monospace;
+    font-size: 12px;
+  }
+  .qr-kpis span small {
+    display: block;
+    color: #8A8884;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+  }
+  .qr-kpis span strong {
+    font-size: 14px;
+  }
+
+  .qr-grid {
+    display: grid;
+    grid-template-columns: 1.14fr 0.96fr 1fr;
+    gap: 1px;
+    background: #26272C;
+    min-height: 0;
+  }
+  .qr-panel {
+    background: #111113;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .qr-phead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    border-bottom: 1px solid #232428;
+  }
+  .qr-phead h2 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .qr-pbody {
+    flex: 1;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .qr-canvas {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .qr-foot-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: #232428;
+    border-top: 1px solid #232428;
+  }
+  .qr-fcell {
+    background: #0D0D0F;
+    padding: 11px 12px;
+    font-family: "Geist Mono", monospace;
+  }
+  .qr-fcell small {
+    display: block;
+    color: #7D7B75;
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
+    margin-bottom: 3px;
+  }
+  .qr-fcell strong {
+    font-size: 13px;
+  }
+
+  .ff-stage {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 26px 4px 10px;
+  }
+  .ff-needle {
+    position: absolute;
+    top: 22px;
+    bottom: 6px;
+    width: 2px;
+    background: #FF5A1F;
+    z-index: 2;
+  }
+  .ff-needle-tag {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    background: #FF5A1F;
+    color: #0A0A0B;
+    font-family: "Geist Mono", monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+    z-index: 7;
+  }
+  .ff-row-head {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    font-family: "Geist Mono", monospace;
+    font-size: 11.5px;
+    margin-bottom: 8px;
+    background: #111113;
+    padding: 2px 0;
+  }
+  .ff-track {
+    position: relative;
+    z-index: 1;
+    height: 24px;
+    background: #18191D;
+    border: 1px solid #28292F;
+  }
+  .ff-seg {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+  }
+</style>
+</head>
+<body>
+  <div id="mount"></div>
+  <script>
+    const DATA = __DATA_JSON__;
+    const CARD = new URLSearchParams(location.search).get("card") || "banner-dark";
+    const mount = document.getElementById("mount");
+
+    function renderBanner(mode) {
+      const isDark = mode === "dark";
+      const inv = isDark ? "inv" : "";
+      const monoStamp = isDark ? "stamp-carbon" : "stamp-paper";
+      mount.innerHTML = `
+        <div class="banner ${mode}">
+          <div class="b-frame">
+            <div class="b-topbar">
+              <div class="b-brand">
+                <span class="stamp stamp-openai" style="width:26px;height:26px">
+                  <img src="ICONS/openai.svg" width="16" height="16" class="inv">
+                </span>
+                <span>OPENAI GPT-6.3 ASTRA</span>
+                <span class="b-vrule"></span>
+                <span class="b-submeta">OPEN-SOURCE MARKET TERMINAL AND ${DATA.mcp_tool_count}-TOOL MCP SERVER</span>
+              </div>
+              <div class="b-keys">
+                <span class="hw-key">NVDA</span>
+                <span class="hw-key">BTC</span>
+                <span class="hw-key">UST 10Y</span>
+                <span class="go-keycap" style="padding:6px 11px;font-size:11px">GO ↵</span>
+              </div>
+            </div>
+
+            <div class="b-body">
+              <div class="b-left">
+                <div class="b-copy">
+                  <div class="b-kicker">
+                    <span>ZERO PAID DATA KEYS</span>
+                    <span class="b-vrule"></span>
+                    <span>7 PUBLIC FEEDS</span>
+                  </div>
+                  <h1 class="b-title">
+                    ASTRA<br>
+                    BLOOMBERG<br>
+                    <span class="b-title-row">
+                      <span>TERMINAL</span>
+                      <span class="go-keycap" style="padding:9px 16px;font-size:18px;transform:translateY(-4px)">GO ↵</span>
+                    </span>
+                  </h1>
+                  <p class="b-desc">VPVR volume profile, audited SEC EDGAR DCF, lookahead-free backtester, Fear &amp; Greed pulse, and ${DATA.mcp_tool_count} MCP tools for Codex and ChatGPT.</p>
+                </div>
+
+                <div class="b-dock">
+                  <div class="b-dock-cell">
+                    <span class="stamp stamp-openai" style="width:36px;height:36px"><img src="ICONS/openai.svg" width="21" height="21" class="inv"></span>
+                    <span>CHATGPT 6.3</span>
+                  </div>
+                  <div class="b-dock-cell">
+                    <span class="stamp ${monoStamp}" style="width:36px;height:36px"><img src="ICONS/codex.svg" width="21" height="21" class="${inv}"></span>
+                    <span>CODEX CLI</span>
+                  </div>
+                  <div class="b-dock-cell">
+                    <span class="stamp ${monoStamp}" style="width:36px;height:36px"><img src="ICONS/xlsx.svg" width="21" height="21"></span>
+                    <span>LIVE .XLSX</span>
+                  </div>
+                  <div class="b-dock-cell">
+                    <span class="stamp ${monoStamp}" style="width:36px;height:36px"><img src="ICONS/tradingview.svg" width="21" height="21" class="${inv}"></span>
+                    <span>PINE v6</span>
+                  </div>
+                  <div class="b-dock-cell">
+                    <span class="stamp ${monoStamp}" style="width:36px;height:36px"><img src="ICONS/claude.svg" width="21" height="21"></span>
+                    <span>${DATA.mcp_tool_count} MCP</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="b-right">
+                <div class="b-viewport">
+                  <div class="b-screen-bezel">
+                    <img src="ASSETS/terminal-live.png" alt="Astra Bloomberg Terminal Live Workspace">
+                  </div>
+                </div>
+                <div class="b-telemetry">
+                  <div class="b-tel-cell"><span class="b-tel-k">NVDA SPOT</span><span class="b-tel-v" style="color:#2ECC8F">$${DATA.nvda_spot}</span></div>
+                  <div class="b-tel-cell"><span class="b-tel-k">SEC FY26 FCF</span><span class="b-tel-v">$${DATA.nvda_fcf_b}B</span></div>
+                  <div class="b-tel-cell"><span class="b-tel-k">REV-DCF CAGR</span><span class="b-tel-v" style="color:#E5A93C">${DATA.nvda_rev_cagr}%</span></div>
+                  <div class="b-tel-cell"><span class="b-tel-k">UST 2S10S</span><span class="b-tel-v">+${DATA.ust_2s10s} BPS</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAstraDeskCard() {
+      mount.innerHTML = `
+        <div class="triptych-sheet">
+          <div class="ts-header">
+            <h1>One Quantitative Core. Three Interfaces.</h1>
+            <div class="ts-header-right">
+              <span class="stamp stamp-openai" style="width:28px;height:28px"><img src="ICONS/openai.svg" width="17" height="17" class="inv"></span>
+              <span>OPENAI GPT-6.3 ASTRA</span>
+              <span style="width:1px;height:16px;background:#111113"></span>
+              <img src="ICONS/codex.svg" width="22" height="22">
+              <span>CODEX + MCP</span>
+            </div>
+          </div>
+
+          <div class="ts-grid">
+            <!-- PLATE 1: CHATGPT & GPT-6.3 ASTRA -->
+            <section class="ts-plate ts-light">
+              <div>
+                <div class="plate-top">
+                  <div class="plate-logos">
+                    <span class="stamp stamp-openai" style="width:34px;height:34px"><img src="ICONS/openai.svg" width="20" height="20" class="inv"></span>
+                    <span class="mono" style="font-weight:700;font-size:13px">ChatGPT</span>
+                  </div>
+                  <span class="plate-tag">NO INSTALL</span>
+                </div>
+                <h2 class="plate-title">ChatGPT Analyst &amp; Desk Prompts</h2>
+                <p class="plate-sub">Launch straight inside ChatGPT with GPT-6.3 Astra using structured SEC filings and deterministic valuation rubrics.</p>
+
+                <div class="prompt-box">"Audit NVDA from SEC EDGAR XBRL, solve Reverse-DCF implied 5Y CAGR, and compute 30D Student-t tail bounds."</div>
+
+                <div class="spec-table">
+                  <div class="spec-row"><span class="spec-k">AUDITED FY2026 REVENUE</span><span class="spec-v">$${DATA.nvda_rev_b}B</span></div>
+                  <div class="spec-row"><span class="spec-k">AUDITED FY2026 FCF</span><span class="spec-v">$${DATA.nvda_fcf_b}B</span></div>
+                  <div class="spec-row"><span class="spec-k">CAPM WACC / EXIT MULT</span><span class="spec-v">${DATA.nvda_wacc}% / ${DATA.nvda_exit_mult}x</span></div>
+                  <div class="spec-row"><span class="spec-k">REVERSE-DCF 5Y CAGR</span><span class="spec-v" style="color:#C2410C">${DATA.nvda_rev_cagr}%</span></div>
+                  <div class="spec-row"><span class="spec-k">30D STUDENT-T P05 / P95</span><span class="spec-v">$${DATA.nvda_p05} / $${DATA.nvda_p95}</span></div>
+                </div>
+              </div>
+              <div class="plate-footer">
+                <span>50 INSTITUTIONAL PROMPTS</span>
+                <span>1-CLICK CHATGPT LINKS</span>
+              </div>
+            </section>
+
+            <!-- PLATE 2: ANODIZED CARBON MONOLITH | CODEX / CLAUDE / CURSOR MCP -->
+            <section class="ts-plate ts-dark">
+              <div>
+                <div class="plate-top">
+                  <div class="plate-logos">
+                    <span class="stamp stamp-carbon" style="width:34px;height:34px"><img src="ICONS/codex.svg" width="20" height="20" class="inv"></span>
+                    <span class="stamp stamp-carbon" style="width:34px;height:34px"><img src="ICONS/claude.svg" width="20" height="20"></span>
+                    <span class="stamp stamp-carbon" style="width:34px;height:34px"><img src="ICONS/cursor.svg" width="18" height="18" class="inv"></span>
+                  </div>
+                  <span class="plate-tag">${DATA.mcp_tool_count} MCP TOOLS</span>
+                </div>
+                <h2 class="plate-title">Codex, Claude Code &amp; Cursor Desk</h2>
+                <p class="plate-sub">Agents stop guessing WACC and filings in their head and call unit-tested Python finance functions over stdio MCP.</p>
+
+                <div class="cli-well"><span class="c-p">&gt;</span> codex mcp add astra-terminal -- astraterm-mcp
+<span class="c-ok">[OK]</span> Connected ${DATA.mcp_tool_count} deterministic finance tools
+<span class="c-p">&gt;</span> astraterm dcf NVDA --xlsx NVDA_DCF_Model.xlsx
+<span class="c-g">NVDA</span>  SPOT $${DATA.nvda_spot}  |  SEC FCF $${DATA.nvda_fcf_b}B  |  WACC ${DATA.nvda_wacc}%
+BEAR <span class="c-r">$${DATA.nvda_bear}</span>  |  BASE <span class="c-g">$${DATA.nvda_base}</span>  |  BULL <span class="c-ok">$${DATA.nvda_bull}</span>
+IMPLIED 5Y FCF CAGR: <span class="c-g">${DATA.nvda_rev_cagr}%</span>
+<span class="c-ok">[OK]</span> Wrote 4-sheet live formula Excel workbook
+<span class="c-p">&gt;</span> astraterm yield-curve
+UST 2Y <span class="c-g">${DATA.ust_2y}%</span>  |  10Y <span class="c-g">${DATA.ust_10y}%</span>  |  2S10S <span class="c-ok">+${DATA.ust_2s10s} BPS</span></div>
+
+                <div class="mcp-grid-4">
+                  <div class="mcp-cell">run_dcf_valuation<small>2-Stage + Reverse Brent</small></div>
+                  <div class="mcp-cell">run_walkforward_backtest<small>Zero Lookahead + Fees</small></div>
+                  <div class="mcp-cell">compute_volume_profile<small>VPVR POC / VAH / VAL</small></div>
+                  <div class="mcp-cell">evaluate_watchtower_alerts<small>Alerts &amp; Budget Guard</small></div>
+                </div>
+              </div>
+              <div class="plate-footer">
+                <span>AGENTS.MD + 6 CODEX AGENTS</span>
+                <span>4 AGENT SKILLS</span>
+              </div>
+            </section>
+
+            <!-- PLATE 3: LOCAL WEB <GO> & DELIVERABLES -->
+            <section class="ts-plate ts-light">
+              <div>
+                <div class="plate-top">
+                  <div class="plate-logos">
+                    <span class="stamp stamp-paper" style="width:34px;height:34px"><img src="ICONS/xlsx.svg" width="20" height="20"></span>
+                    <span class="stamp stamp-ink" style="width:34px;height:34px"><img src="ICONS/tradingview.svg" width="19" height="19" class="inv"></span>
+                    <span class="stamp stamp-paper" style="width:34px;height:34px"><img src="ICONS/python.svg" width="20" height="20"></span>
+                  </div>
+                  <span class="plate-tag">LOCAL DESK</span>
+                </div>
+                <h2 class="plate-title">Web &lt;GO&gt; Terminal &amp; Live Exports</h2>
+                <p class="plate-sub">Boot locally with zero API keys. Export real Excel formulas and TradingView Pine v6 directly from the workspace.</p>
+
+                <div class="mini-canvas-box">
+                  <div class="mini-canvas-bar">
+                    <span>NVDA 65D + 30D STUDENT-T CONE</span>
+                    <span>$${DATA.nvda_spot} <span style="color:${String(DATA.nvda_chg).startsWith("-") ? "#EE5D52" : "#2ECC8F"}">(${DATA.nvda_chg})</span></span>
+                  </div>
+                  <canvas id="mini-nvda-canvas"></canvas>
+                </div>
+
+                <div class="spec-table">
+                  <div class="spec-row"><span class="spec-k">FORMULA EXCEL</span><span class="spec-v">4 Linked Sheets (.xlsx)</span></div>
+                  <div class="spec-row"><span class="spec-k">TRADINGVIEW</span><span class="spec-v">Pine Script v6 Overlay</span></div>
+                  <div class="spec-row"><span class="spec-k">OFFLINE MODE</span><span class="spec-v">Bundled Snapshots</span></div>
+                </div>
+              </div>
+              <div class="plate-footer">
+                <span>ZERO PAID DATA KEYS</span>
+                <span>MIT LICENSE</span>
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+      drawPriceConeCanvas("mini-nvda-canvas", true);
+    }
+
+    function renderArchitecture(mode) {
+      const isDark = mode === "dark";
+      const inv = isDark ? "inv" : "";
+      const busCol = isDark ? "#3A3C44" : "#9F9A90";
+      const stampBg = isDark ? "stamp-carbon" : "stamp-paper";
+      mount.innerHTML = `
+        <div class="arch ${mode}">
+          <div class="arch-frame">
+            <div class="arch-head">
+              <div style="display:flex;align-items:center;gap:14px">
+                <span class="stamp stamp-openai" style="width:32px;height:32px"><img src="ICONS/openai.svg" width="19" height="19" class="inv"></span>
+                <h1>Astra Bloomberg Terminal Architecture</h1>
+              </div>
+              <div class="mono" style="display:flex;align-items:center;gap:14px;font-size:11.5px;font-weight:700">
+                <span>7 PUBLIC FEEDS</span>
+                <span style="width:1px;height:14px;background:var(--line-strong)"></span>
+                <span>${DATA.mcp_tool_count} MCP TOOLS</span>
+                <span style="width:1px;height:14px;background:var(--line-strong)"></span>
+                <span style="color:#FF5A1F">ZERO PAID DATA KEYS</span>
+              </div>
+            </div>
+
+            <div class="arch-stage" id="arch-stage">
+              <!-- Orthogonal 90-degree schematic bus lines computed dynamically to exact node centers -->
+              <svg class="arch-svg" id="arch-svg"></svg>
+
+              <!-- LEFT: 7 ZERO-KEY PUBLIC FEEDS (Honest Monogram Stamps + BTC Only for Binance) -->
+              <div class="arch-col" id="arch-left">
+                <div class="arch-col-label">01 / ZERO-KEY PUBLIC DATA FEEDS</div>
+                <div class="arch-node"><span class="code-stamp">YF8</span><div><h3>Yahoo Finance v8</h3><p>Equities, ETFs, VIX and 1Y daily OHLCV</p></div></div>
+                <div class="arch-node"><span class="stamp ${stampBg}" style="width:44px;height:36px"><img src="ICONS/bitcoin.svg" width="22" height="22"></span><div><h3>Binance Vision</h3><p>Crypto spot OHLCV and L2 microprice</p></div></div>
+                <div class="arch-node"><span class="code-stamp">SEC</span><div><h3>SEC EDGAR XBRL</h3><p>Audited 10-K/10-Q filings and cash flows</p></div></div>
+                <div class="arch-node"><span class="code-stamp">UST</span><div><h3>US Treasury 1M-30Y</h3><p>Daily yield curve, 2s10s and recession prob</p></div></div>
+                <div class="arch-node"><span class="code-stamp">PMK</span><div><h3>Polymarket &amp; Sentiment</h3><p>Macro odds, Fear &amp; Greed, RSS &amp; 18 Bank Outlooks</p></div></div>
+              </div>
+
+              <!-- CENTER: DETERMINISTIC QUANT + GPT-6.3 ASTRA HUB -->
+              <div class="arch-hub" id="arch-hub">
+                <div class="hub-head">
+                  <span class="stamp stamp-openai" style="width:48px;height:48px"><img src="ICONS/openai.svg" width="27" height="27" class="inv"></span>
+                  <span class="stamp ${stampBg}" style="width:48px;height:48px"><img src="ICONS/python.svg" width="27" height="27"></span>
+                  <div>
+                    <div class="display" style="font-size:24px;font-weight:700;letter-spacing:-0.025em">GPT-6.3 Astra + Quant Core</div>
+                    <div class="mono" style="font-size:11.5px;color:#FF5A1F;font-weight:700">DETERMINISTIC PYTHON ARITHMETIC + OPTIONAL LLM MEMOS</div>
+                  </div>
+                </div>
+                <div class="hub-grid">
+                  <div class="hub-mod"><strong>2-Stage &amp; Reverse DCF</strong><span>CAPM WACC, Brent Solver, 5x5 Grid</span></div>
+                  <div class="hub-mod"><strong>VPVR &amp; Student-t MC</strong><span>POC/VAH/VAL, Zones, 1,000 Paths</span></div>
+                  <div class="hub-mod"><strong>Backtest &amp; Tail Risk</strong><span>Fees/Slippage, CF-VaR, Deflated SR</span></div>
+                  <div class="hub-mod"><strong>Watchtower &amp; Call Audio</strong><span>Alert Rules, JSONL Log, Budget Guard</span></div>
+                </div>
+                <div class="mono" style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between;padding-top:4px">
+                  <span>LIVE-TO-OFFLINE SNAPSHOT FALLBACK</span>
+                  <span>PURE STDIO MCP + FASTAPI</span>
+                </div>
+              </div>
+
+              <!-- RIGHT: 4 CLIENT SURFACES & DELIVERABLES -->
+              <div class="arch-col" id="arch-right">
+                <div class="arch-col-label">02 / INTERFACES &amp; DELIVERABLES</div>
+                <div class="arch-node">
+                  <span class="stamp ${stampBg}" style="width:44px;height:36px"><img src="ICONS/codex.svg" width="21" height="21" class="${inv}"></span>
+                  <div><h3>${DATA.mcp_tool_count}-Tool MCP Server</h3><p>Codex CLI, Claude Code, Cursor &amp; Antigravity</p></div>
+                </div>
+                <div class="arch-node">
+                  <span class="go-keycap" style="width:44px;height:36px;font-size:12px">GO</span>
+                  <div><h3>Web &lt;GO&gt; Terminal</h3><p>FastAPI multi-panel F2-F9 workspace</p></div>
+                </div>
+                <div class="arch-node">
+                  <span class="stamp ${stampBg}" style="width:44px;height:36px"><img src="ICONS/xlsx.svg" width="22" height="22"></span>
+                  <div><h3>4-Sheet Formula .XLSX</h3><p>Live Excel SUM/NPV valuation workbook</p></div>
+                </div>
+                <div class="arch-node">
+                  <span class="stamp ${stampBg}" style="width:44px;height:36px"><img src="ICONS/tradingview.svg" width="21" height="21" class="${inv}"></span>
+                  <div><h3>TradingView Pine v6</h3><p>Auto-compiled MC cones and VWAP HUD</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Route orthogonal SVG bus lines to exact DOM center coordinates
+      const stage = document.getElementById("arch-stage");
+      const svg = document.getElementById("arch-svg");
+      const sr = stage.getBoundingClientRect();
+      const hub = document.getElementById("arch-hub").getBoundingClientRect();
+      const leftNodes = [...document.querySelectorAll("#arch-left .arch-node")].map((el) => el.getBoundingClientRect());
+      const rightNodes = [...document.querySelectorAll("#arch-right .arch-node")].map((el) => el.getBoundingClientRect());
+
+      const hubMidY = hub.top + hub.height / 2 - sr.top;
+      const leftEdgeX = leftNodes[0].right - sr.left;
+      const hubLeftX = hub.left - sr.left;
+      const leftBusX = Math.round((leftEdgeX + hubLeftX) / 2);
+
+      const hubRightX = hub.right - sr.left;
+      const rightEdgeX = rightNodes[0].left - sr.left;
+      const rightBusX = Math.round((hubRightX + rightEdgeX) / 2);
+
+      const leftYs = leftNodes.map((r) => Math.round(r.top + r.height / 2 - sr.top));
+      const rightYs = rightNodes.map((r) => Math.round(r.top + r.height / 2 - sr.top));
+
+      svg.setAttribute("viewBox", `0 0 ${Math.round(sr.width)} ${Math.round(sr.height)}`);
+      svg.innerHTML = `
+        ${leftYs.map((y) => `
+          <path d="M ${leftEdgeX} ${y} L ${leftBusX} ${y}" fill="none" stroke="${busCol}" stroke-width="1.6"/>
+          <rect x="${leftBusX - 3}" y="${y - 3}" width="6" height="6" fill="#FF5A1F"/>
+        `).join("")}
+        <path d="M ${leftBusX} ${leftYs[0]} L ${leftBusX} ${leftYs[leftYs.length - 1]}" fill="none" stroke="${busCol}" stroke-width="1.6"/>
+        <path d="M ${leftBusX} ${hubMidY} L ${hubLeftX - 2} ${hubMidY}" fill="none" stroke="#FF5A1F" stroke-width="2"/>
+        <polygon points="${hubLeftX - 8},${hubMidY - 5} ${hubLeftX},${hubMidY} ${hubLeftX - 8},${hubMidY + 5}" fill="#FF5A1F"/>
+
+        <path d="M ${hubRightX} ${hubMidY} L ${rightBusX} ${hubMidY}" fill="none" stroke="#FF5A1F" stroke-width="2"/>
+        <path d="M ${rightBusX} ${rightYs[0]} L ${rightBusX} ${rightYs[rightYs.length - 1]}" fill="none" stroke="${busCol}" stroke-width="1.6"/>
+        ${rightYs.map((y) => `
+          <path d="M ${rightBusX} ${y} L ${rightEdgeX - 2} ${y}" fill="none" stroke="${busCol}" stroke-width="1.6"/>
+          <rect x="${rightBusX - 3}" y="${y - 3}" width="6" height="6" fill="#E5A93C"/>
+          <polygon points="${rightEdgeX - 8},${y - 4} ${rightEdgeX},${y} ${rightEdgeX - 8},${y + 4}" fill="${busCol}"/>
+        `).join("")}
+      `;
+    }
+
+    function renderQuantReport() {
+      const spot = parseFloat(DATA.nvda_spot);
+      const lo52 = parseFloat(DATA.nvda_52l), hi52 = parseFloat(DATA.nvda_52h);
+      const bear = parseFloat(DATA.nvda_bear), bull = parseFloat(DATA.nvda_bull), pw = parseFloat(DATA.nvda_pw);
+      const minA = Math.min(lo52, bear) * 0.88;
+      const maxA = Math.max(hi52, bull) * 1.08;
+      const pct = (v) => ((v - minA) / Math.max(1, maxA - minA)) * 100;
+
+      mount.innerHTML = `
+        <div class="qreport">
+          <div class="qr-frame">
+            <div class="qr-head">
+              <div class="qr-title-cluster">
+                <span class="stamp stamp-openai" style="width:34px;height:34px"><img src="ICONS/openai.svg" width="20" height="20" class="inv"></span>
+                <span class="stamp stamp-carbon" style="width:34px;height:34px"><img src="ICONS/python.svg" width="20" height="20"></span>
+                <div>
+                  <h1>NVDA Quantitative Tear-Sheet</h1>
+                  <div class="mono" style="font-size:11px;color:#8A8884">NVIDIA CORPORATION  |  NASDAQGS  |  SEC CIK 0001045810</div>
+                </div>
+              </div>
+              <div class="qr-kpis">
+                <span><small>SPOT PRICE</small><strong style="color:#2ECC8F">$${DATA.nvda_spot}</strong></span>
+                <span><small>FY26 REVENUE</small><strong>$${DATA.nvda_rev_b}B</strong></span>
+                <span><small>AUDITED FCF</small><strong>$${DATA.nvda_fcf_b}B</strong></span>
+                <span><small>CAPM WACC</small><strong style="color:#E5A93C">${DATA.nvda_wacc}%</strong></span>
+              </div>
+            </div>
+
+            <div class="qr-grid">
+              <!-- PANEL 1: 65D PRICE + 30D STUDENT-T CONE -->
+              <section class="qr-panel">
+                <div class="qr-phead">
+                  <h2>65D Price &amp; 30D Student-t Cone</h2>
+                  <span class="mono" style="font-size:11px;color:#E5A93C;font-weight:700">df = ${DATA.nvda_df}</span>
+                </div>
+                <div class="qr-pbody">
+                  <canvas id="qr-mc-canvas" class="qr-canvas"></canvas>
+                </div>
+                <div class="qr-foot-4">
+                  <div class="qr-fcell"><small>MC P05 TAIL</small><strong style="color:#EE5D52">$${DATA.nvda_p05}</strong></div>
+                  <div class="qr-fcell"><small>MC MEDIAN</small><strong style="color:#E5A93C">$${DATA.nvda_p50}</strong></div>
+                  <div class="qr-fcell"><small>MC P95 HIGH</small><strong style="color:#2ECC8F">$${DATA.nvda_p95}</strong></div>
+                  <div class="qr-fcell"><small>P(ABOVE SPOT)</small><strong>${DATA.nvda_prob_up}%</strong></div>
+                </div>
+              </section>
+
+              <!-- PANEL 2: VALUATION FOOTBALL FIELD -->
+              <section class="qr-panel">
+                <div class="qr-phead">
+                  <h2>SEC EDGAR Valuation Football Field</h2>
+                  <span class="mono" style="font-size:11px;color:#FF5A1F;font-weight:700">REV-DCF ${DATA.nvda_rev_cagr}%</span>
+                </div>
+                <div class="qr-pbody">
+                  <div class="ff-stage">
+                    <div class="ff-needle" style="left:${pct(spot).toFixed(1)}%">
+                      <div class="ff-needle-tag">SPOT $${DATA.nvda_spot}</div>
+                    </div>
+
+                    <div>
+                      <div class="ff-row-head"><span style="color:#9C9992">52-WEEK MARKET RANGE</span><span>$${DATA.nvda_52l} - $${DATA.nvda_52h}</span></div>
+                      <div class="ff-track">
+                        <div class="ff-seg" style="left:${pct(lo52).toFixed(1)}%;width:${Math.max(3, pct(hi52) - pct(lo52)).toFixed(1)}%;background:#5A5C64"></div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div class="ff-row-head"><span style="color:#9C9992">2-STAGE DCF (BEAR - BULL)</span><span style="color:#E5A93C">$${DATA.nvda_bear} - $${DATA.nvda_bull}</span></div>
+                      <div class="ff-track">
+                        <div class="ff-seg" style="left:${pct(bear).toFixed(1)}%;width:${Math.max(3, pct(bull) - pct(bear)).toFixed(1)}%;background:linear-gradient(90deg,#EE5D52,#E5A93C,#2ECC8F)"></div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div class="ff-row-head"><span style="color:#9C9992">PROB-WEIGHTED FAIR VALUE</span><span style="color:#2ECC8F">$${DATA.nvda_pw}</span></div>
+                      <div class="ff-track">
+                        <div class="ff-seg" style="left:${Math.max(1, pct(pw) - 5).toFixed(1)}%;width:10%;background:#2ECC8F"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="qr-foot-4">
+                  <div class="qr-fcell"><small>BEAR DCF</small><strong style="color:#EE5D52">$${DATA.nvda_bear}</strong></div>
+                  <div class="qr-fcell"><small>BASE DCF</small><strong style="color:#E5A93C">$${DATA.nvda_base}</strong></div>
+                  <div class="qr-fcell"><small>BULL DCF</small><strong style="color:#2ECC8F">$${DATA.nvda_bull}</strong></div>
+                  <div class="qr-fcell"><small>NET CASH</small><strong>$${DATA.nvda_net_cash_b}B</strong></div>
+                </div>
+              </section>
+
+              <!-- PANEL 3: US TREASURY YIELD CURVE + FAT-TAIL AUDIT -->
+              <section class="qr-panel">
+                <div class="qr-phead">
+                  <h2>US Treasury Curve (1M-30Y)</h2>
+                  <span class="mono" style="font-size:11px;color:#2ECC8F;font-weight:700">2S10S +${DATA.ust_2s10s} BPS</span>
+                </div>
+                <div class="qr-pbody">
+                  <canvas id="qr-ust-canvas" class="qr-canvas"></canvas>
+                </div>
+                <div class="qr-foot-4">
+                  <div class="qr-fcell"><small>SHARPE</small><strong style="color:#2ECC8F">${DATA.nvda_sharpe}</strong></div>
+                  <div class="qr-fcell"><small>95% CF-VaR</small><strong style="color:#EE5D52">${DATA.nvda_var95}</strong></div>
+                  <div class="qr-fcell"><small>HURST EXP</small><strong style="color:#E5A93C">${DATA.nvda_hurst}</strong></div>
+                  <div class="qr-fcell"><small>QTR-KELLY</small><strong>${DATA.nvda_kelly}</strong></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      `;
+      drawPriceConeCanvas("qr-mc-canvas", false);
+      drawUstCanvas("qr-ust-canvas");
+    }
+
+    function drawPriceConeCanvas(canvasId, compact) {
+      const canvas = document.getElementById(canvasId);
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 2;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width, H = rect.height;
+      const padL = 12, padR = compact ? 54 : 62, padT = compact ? 14 : 20, padB = compact ? 14 : 22;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+
+      ctx.fillStyle = "#0D0D0F";
+      ctx.fillRect(0, 0, W, H);
+
+      const closes = DATA.nvda_closes;
+      const cone = DATA.nvda_cone;
+      const total = closes.length + cone.p50.length - 1;
+      const allV = [...closes, ...cone.p5, ...cone.p95];
+      let minV = Math.min(...allV), maxV = Math.max(...allV);
+      const pad = (maxV - minV) * 0.1;
+      minV -= pad; maxV += pad;
+
+      const xOf = (i) => padL + (i / (total - 1)) * plotW;
+      const yOf = (v) => padT + (1 - (v - minV) / (maxV - minV)) * plotH;
+
+      const y95 = yOf(cone.p95[cone.p95.length - 1]);
+      const ySpot = yOf(closes[closes.length - 1]);
+      const y05 = yOf(cone.p5[cone.p5.length - 1]);
+      const occupiedYs = [y95, ySpot, y05];
+
+      // Subtle hairline grid (skip muted axis text colliding with active right-axis tags)
+      ctx.strokeStyle = "rgba(239, 236, 230, 0.055)";
+      ctx.lineWidth = 1;
+      ctx.font = '10px "Geist Mono", monospace';
+      ctx.fillStyle = "#7C7A74";
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (g / 4) * plotH;
+        const val = maxV - (g / 4) * (maxV - minV);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+        if (occupiedYs.every((oy) => Math.abs(oy - y) > 15)) {
+          ctx.fillText("$" + val.toFixed(0), W - padR + 7, y + 3);
+        }
+      }
+
+      const start = closes.length - 1;
+      const xNow = xOf(start);
+      ctx.fillStyle = "rgba(229, 169, 60, 0.035)";
+      ctx.fillRect(xNow, padT, W - padR - xNow, plotH);
+
+      const fillBand = (u, l, fill) => {
+        ctx.fillStyle = fill;
+        ctx.beginPath();
+        u.forEach((v, k) => k === 0 ? ctx.moveTo(xOf(start + k), yOf(v)) : ctx.lineTo(xOf(start + k), yOf(v)));
+        for (let k = l.length - 1; k >= 0; k--) ctx.lineTo(xOf(start + k), yOf(l[k]));
+        ctx.closePath();
+        ctx.fill();
+      };
+      fillBand(cone.p95, cone.p5, "rgba(229, 169, 60, 0.13)");
+      fillBand(cone.p75, cone.p25, "rgba(229, 169, 60, 0.20)");
+
+      // Historical price curve in crisp Bone Ink
+      ctx.strokeStyle = "#EFECE6";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      closes.forEach((v, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v)));
+      ctx.stroke();
+
+      // P50 Median trajectory
+      ctx.strokeStyle = "#E5A93C";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      cone.p50.forEach((v, k) => k === 0 ? ctx.moveTo(xOf(start + k), yOf(v)) : ctx.lineTo(xOf(start + k), yOf(v)));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // TODAY vertical divider
+      ctx.strokeStyle = "rgba(255, 90, 31, 0.55)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 3]);
+      ctx.beginPath(); ctx.moveTo(xNow, padT); ctx.lineTo(xNow, padT + plotH); ctx.stroke();
+      ctx.setLineDash([]);
+      if (!compact) {
+        ctx.fillStyle = "#FF5A1F";
+        ctx.font = '700 9.5px "Geist Mono", monospace';
+        ctx.fillText("TODAY | +30D", xNow + 6, padT + 10);
+      }
+
+      // Endpoint tags
+      const tag = (y, txt, bg, fg) => {
+        ctx.fillStyle = bg;
+        ctx.fillRect(W - padR + 4, y - 8, compact ? 46 : 52, 16);
+        ctx.fillStyle = fg;
+        ctx.font = '700 9.5px "Geist Mono", monospace';
+        ctx.fillText(txt, W - padR + 8, y + 3.5);
+      };
+      tag(yOf(cone.p95[cone.p95.length - 1]), "$" + cone.p95[cone.p95.length - 1].toFixed(0), "rgba(46,204,143,0.22)", "#2ECC8F");
+      tag(yOf(closes[closes.length - 1]), "$" + closes[closes.length - 1].toFixed(0), "#FF5A1F", "#0A0A0B");
+      tag(yOf(cone.p5[cone.p5.length - 1]), "$" + cone.p5[cone.p5.length - 1].toFixed(0), "rgba(238,93,82,0.22)", "#EE5D52");
+    }
+
+    function drawUstCanvas(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 2;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width, H = rect.height;
+      const padL = 44, padR = 16, padT = 22, padB = 26;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+
+      ctx.fillStyle = "#0D0D0F";
+      ctx.fillRect(0, 0, W, H);
+
+      const cur = DATA.ust_curve;
+      const prev = DATA.ust_prev || [];
+      const allY = [...cur.map((p) => p.yield_pct), ...prev.map((p) => p.yield_pct)];
+      const minY = Math.floor((Math.min(...allY) - 0.25) * 4) / 4;
+      const maxY = Math.ceil((Math.max(...allY) + 0.25) * 4) / 4;
+
+      const xOf = (i) => padL + (i / (cur.length - 1)) * plotW;
+      const yOf = (v) => padT + (1 - (v - minY) / Math.max(0.25, maxY - minY)) * plotH;
+
+      ctx.strokeStyle = "rgba(239, 236, 230, 0.055)";
+      ctx.font = '10px "Geist Mono", monospace';
+      ctx.fillStyle = "#7C7A74";
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (g / 4) * plotH;
+        const val = maxY - (g / 4) * (maxY - minY);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+        ctx.fillText(val.toFixed(2) + "%", 4, y + 3);
+      }
+
+      if (prev.length === cur.length) {
+        ctx.strokeStyle = "#5E5D59";
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        prev.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(p.yield_pct)) : ctx.lineTo(xOf(i), yOf(p.yield_pct)));
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+      grad.addColorStop(0, "rgba(229, 169, 60, 0.22)");
+      grad.addColorStop(1, "rgba(229, 169, 60, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      cur.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(p.yield_pct)) : ctx.lineTo(xOf(i), yOf(p.yield_pct)));
+      ctx.lineTo(xOf(cur.length - 1), padT + plotH);
+      ctx.lineTo(xOf(0), padT + plotH);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = "#E5A93C";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      cur.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(p.yield_pct)) : ctx.lineTo(xOf(i), yOf(p.yield_pct)));
+      ctx.stroke();
+
+      cur.forEach((p, i) => {
+        const x = xOf(i), y = yOf(p.yield_pct);
+        const key = p.tenor === "2 Yr" || p.tenor === "10 Yr";
+        ctx.fillStyle = key ? "#FF5A1F" : "#E5A93C";
+        ctx.beginPath();
+        ctx.arc(x, y, key ? 4 : 2.4, 0, Math.PI * 2);
+        ctx.fill();
+        if (key) {
+          ctx.fillStyle = "#EFECE6";
+          ctx.font = '700 10px "Geist Mono", monospace';
+          const lx = p.tenor === "10 Yr" ? x - 28 : x - 16;
+          ctx.fillText(p.yield_pct.toFixed(2) + "%", lx, y - 11);
+        }
+        if (i % 2 === 0 || i === cur.length - 1) {
+          ctx.fillStyle = "#7C7A74";
+          ctx.font = '10px "Geist Mono", monospace';
+          ctx.fillText(p.tenor.replace(" ", ""), x - 9, H - 7);
+        }
+      });
+    }
+
+    if (CARD === "banner-dark") renderBanner("dark");
+    else if (CARD === "banner-light") renderBanner("light");
+    else if (CARD === "astra-desk") renderAstraDeskCard();
+    else if (CARD === "arch-dark") renderArchitecture("dark");
+    else if (CARD === "arch-light") renderArchitecture("light");
+    else if (CARD === "quant-report") renderQuantReport();
+  </script>
+</body>
+</html>

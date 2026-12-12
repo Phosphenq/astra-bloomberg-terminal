@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astra-bloomberg-terminal"
+version = "0.7.0"
+description = "Open-source Bloomberg Terminal powered by GPT-6.3 Astra. Live market terminal, SEC EDGAR DCF models, VPVR, backtester, 2027 scenario matrix & 24-tool MCP server."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Phosphenq" }
+]
+keywords = [
+  "bloomberg-terminal",
+  "gpt-6-3-astra",
+  "quantitative-finance",
+  "sec-edgar",
+  "dcf-valuation",
+  "tradingview",
+  "pine-script",
+  "mcp-server",
+  "ai-agents",
+]
+dependencies = [
+  "numpy>=1.26.0",
+  "scipy>=1.11.0",
+  "pandas>=2.1.0",
+  "fastapi>=0.110.0",
+  "uvicorn>=0.29.0",
+  "httpx>=0.27.0",
+  "openpyxl>=3.1.2",
+  "pillow>=10.0.0",
+  "mcp>=1.27.0,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "playwright>=1.45.0",
+  "matplotlib>=3.8.0",
+]
+
+[project.scripts]
+astra-terminal = "astraterm.cli:main"
+astraterm = "astraterm.cli:main"
+astraterm-mcp = "astraterm.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+astraterm = ["sample_data/*.json", "sample_data/*.wav", "web/static/*", "web/static/fonts/*", "web/static/icons/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
