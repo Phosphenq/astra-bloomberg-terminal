@@ -224,4 +224,4 @@ print(guard.can_start_cycle(max_input_tokens=152000, max_output_tokens=1000))
 
 ## Disclaimer
 
-Independent open-source financial research software under the [MIT License](LICENSE). Bundled fonts use the [SIL Open Font License 1.1](src/astraterm/web/static/fonts/OFL.txt). Not affiliated with or endorsed by Bloomberg L.P., TradingView, OpenAI, or any investment bank. Provided strictly for educational and quantitative research purposes — **not financial advice**.
+Independent open-source financial research software under the [MIT License](LICENSE). Bundled fonts use the [SIL Open Font License 1.1](src/astraterm/web/static/fonts/OFL.txt). See the [non-affiliation and research use notice](NOTICE). Not affiliated with or endorsed by Bloomberg L.P., TradingView, OpenAI, or any investment bank. Provided strictly for educational and quantitative research purposes — **not financial advice**.
